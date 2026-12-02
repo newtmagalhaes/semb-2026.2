@@ -114,7 +114,7 @@ int main(void)
 		// send_msg(&huart2, (uint8_t) r_status);
 		continue;
 	}
-	if (!heapsort_ordenar((int16_t *)data, size)) {
+	if (!heapsort_ordenar((int16_t *)data, size / 2)) {
 		// heapsort failed
 		send_msg(&huart2, UNKNOWN_ERROR);
 		continue;

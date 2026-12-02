@@ -66,10 +66,10 @@ class ClientUART:
         
         cmd, size = struct.unpack("BB", header)
         payload = self.serial.read(size)
-        if len(payload) < size:
+        if cmd != CMD_SORT or (0 > size > 255):
             self.log("RX <- Timeout or incomplete payload\n")
             return None, None, None
-            
+
         received_cs = self.serial.read(1)
         if not received_cs:
             self.log("RX <- Timeout on checksum\n")
@@ -82,4 +82,4 @@ class ClientUART:
             self.log(f"Checksum Error: Calc {calculated_cs} != Recv {received_cs[0]}\n")
             return None, None, None
 
-        return cmd, size, payload
+        return cmd, size // 2, payload

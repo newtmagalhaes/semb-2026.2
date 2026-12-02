@@ -1,3 +1,5 @@
 # debug folders
 Debug/
 Release/
+
+*.launch
