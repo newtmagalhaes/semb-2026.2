@@ -1,103 +1,123 @@
+import glob
+import os
 from logging import getLogger
-from random import shuffle
+from random import Random
 
-import serial
-import struct
 from pytest import fixture
 
-from .core.uart_client import ClientUART, CMD_SORT
+from .core.uart_client import ClientUART, ProtocolStatus
 
 _logger = getLogger(__name__)
 
 
-def _encode_payload(values: list[int]) -> bytes:
-    return struct.pack(f'<{len(values)}h', *values)
-
-
-def _decode_payload(payload: bytes) -> list[int]:
-    return struct.unpack(f'<{len(payload)//2}h', payload) # type: ignore
+def _detect_serial_port() -> str:
+    env_port = os.environ.get('STM32_PORT')
+    if env_port:
+        return env_port
+    if os.path.exists('/dev/ttyACM0'):
+        return '/dev/ttyACM0'
+    mac_ports = sorted(glob.glob('/dev/cu.usbmodem*'))
+    if mac_ports:
+        return mac_ports[0]
+    raise RuntimeError(
+        'Porta serial STM32 nao encontrada. Defina STM32_PORT ou conecte a placa.'
+    )
 
 
 @fixture
 def serial_client():
-    '''Cliente UART para testes
-
-    utilizando porta default no linux.
-    '''
-    client = ClientUART('/dev/ttyACM0', logger=_logger, timeout=3)
+    '''Cliente UART para testes no protocolo direto da heap.'''
+    client = ClientUART(_detect_serial_port(), logger=_logger, timeout=3)
+    client.clear()
     yield client
-    # após testes, fecha a porta serial e deleta o objeto
+    client.clear()
     client.serial.close()
     del client
 
 
-def test_sanity(serial_client: ClientUART):
-    '''teste com vetor de 3 elementos'''
-    sanity = [1, 2, 3]
-    enc = _encode_payload(sanity)
-    serial_client.send_packet(CMD_SORT, enc)
-    cmd, size, payload = serial_client.receive_packet()
-    assert cmd == CMD_SORT
-    assert size == 3
-    dec = list(_decode_payload(payload))
-    assert sanity == dec
+def test_get_max_size(serial_client: ClientUART):
+    '''Verifica capacidade maxima da heap (3000 elementos) e tamanho inicial 0.'''
+    assert serial_client.get_max_size() == 3000
+    assert serial_client.get_size() == 0
 
 
-def test_reversed_ordered(serial_client: ClientUART):
-    '''teste com vetor ordenado inversamente'''
-    sanity = list(reversed(range(120)))
-    enc = _encode_payload(sanity)
-    serial_client.send_packet(CMD_SORT, enc)
-    cmd, size, payload = serial_client.receive_packet()
-    assert cmd == CMD_SORT
-    dec = list(_decode_payload(payload))
-    assert len(dec) == size
-    assert len(dec) == len(sanity)
-    expected = sorted(sanity)
-    assert expected == dec
+def test_pop_underflow(serial_client: ClientUART):
+    '''Verifica erro de underflow ao fazer pop em heap vazia.'''
+    status, val = serial_client.pop()
+    assert status == ProtocolStatus.ERR_UNDERFLOW
+    assert val is None
 
 
-def test_ordered(serial_client: ClientUART):
-    '''teste com vetor ordenado positivo'''
-    sanity = list(range(120))
-    enc = _encode_payload(sanity)
-    serial_client.send_packet(CMD_SORT, enc)
-    cmd, size, payload = serial_client.receive_packet()
-    assert cmd == CMD_SORT
-    dec = list(_decode_payload(payload))
-    assert len(dec) == size
-    assert len(dec) == len(sanity)
-    _logger.warning(dec)
-    expected = sorted(sanity)
-    _logger.warning(expected)
-    assert expected == dec
+def test_push_pop_size_sanity(serial_client: ClientUART):
+    '''Valida push, get_size, ordem decrescente no pop (max-heap) e underflow ao esvaziar.'''
+    values = [4, -2, 7, 4, 0, -8, 3]
+    for v in values:
+        assert serial_client.push(v) == ProtocolStatus.STATUS_OK
+
+    assert serial_client.get_size() == len(values)
+
+    popped = []
+    for _ in values:
+        status, val = serial_client.pop()
+        assert status == ProtocolStatus.STATUS_OK
+        assert val is not None
+        popped.append(val)
+
+    assert popped == sorted(values, reverse=True)
+    assert serial_client.get_size() == 0
+
+    status, val = serial_client.pop()
+    assert status == ProtocolStatus.ERR_UNDERFLOW
+    assert val is None
 
 
-def test_negatives(serial_client: ClientUART):
-    '''teste com vetor de valores negativos'''
-    values = list(range(-120, 0))
-    reversed(values)
-    enc = _encode_payload(values)
-    _logger.critical(enc)
-    serial_client.send_packet(CMD_SORT, enc)
-    cmd, size, payload = serial_client.receive_packet()
-    assert cmd == CMD_SORT
-    dec = list(_decode_payload(payload))
-    assert len(dec) == size
-    assert len(dec) == len(values)
-    assert dec == sorted(values)
+def test_sort_reversed_ordered(serial_client: ClientUART):
+    '''Ordena vetor invertido via push/pop na heap.'''
+    values = list(reversed(range(120)))
+    assert serial_client.sort_values(values) == sorted(values)
 
 
-def test_shuffle(serial_client: ClientUART):
-    '''teste com vetor desordenado'''
+def test_sort_ordered(serial_client: ClientUART):
+    '''Ordena vetor ja ordenado via push/pop na heap.'''
+    values = list(range(120))
+    assert serial_client.sort_values(values) == sorted(values)
+
+
+def test_sort_negatives(serial_client: ClientUART):
+    '''Ordena vetor com valores negativos e extremos int16_t.'''
+    values = [-32768, 32767] + list(range(-118, 0))
+    assert serial_client.sort_values(values) == sorted(values)
+
+
+def test_sort_shuffle(serial_client: ClientUART):
+    '''Ordena vetor embaralhado via push/pop na heap.'''
     values = list(range(-60, 60))
-    shuffle(values)
-    enc = _encode_payload(values)
-    _logger.critical(enc)
-    serial_client.send_packet(CMD_SORT, enc)
-    cmd, size, payload = serial_client.receive_packet()
-    assert cmd == CMD_SORT
-    dec = list(_decode_payload(payload))
-    assert len(dec) == size
-    assert len(dec) == len(values)
-    assert dec == sorted(values)
+    Random(42).shuffle(values)
+    assert serial_client.sort_values(values) == sorted(values)
+
+
+def test_timer_stats(serial_client: ClientUART):
+    '''Verifica contadores de ciclos do TIM3 e clock da CPU (48 MHz).'''
+    for i in range(10):
+        assert serial_client.push(i) == ProtocolStatus.STATUS_OK
+    for _ in range(10):
+        status, _ = serial_client.pop()
+        assert status == ProtocolStatus.STATUS_OK
+
+    total_cycles, op_count, sysclk_hz = serial_client.get_stats()
+    assert sysclk_hz == 48_000_000
+    assert op_count == 20
+    assert total_cycles > 0
+
+
+def test_push_overflow_at_max_capacity(serial_client: ClientUART):
+    '''Enche os 3000 elementos da heap e verifica ERR_OVERFLOW no 3001o push.'''
+    max_size = serial_client.get_max_size()
+    assert max_size == 3000
+
+    for i in range(max_size):
+        assert serial_client.push(i) == ProtocolStatus.STATUS_OK
+
+    assert serial_client.get_size() == max_size
+    assert serial_client.push(999) == ProtocolStatus.ERR_OVERFLOW
+    assert serial_client.get_size() == max_size
