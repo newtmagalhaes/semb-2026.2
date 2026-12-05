@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <stdint.h>
 
-#define HEAP_CAPACIDADE 2000u
+#define HEAP_CAPACIDADE 3000u
 
 /* Max-heap binaria, com capacidade fixa e sem alocacao dinamica. */
 typedef struct {
