@@ -21,8 +21,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include "bench_timer.h"
+#include "heap.h"
 #include "serial_conn.h"
-#include "heapsort.h"
 
 /* USER CODE END Includes */
 
@@ -46,6 +47,7 @@ UART_HandleTypeDef huart1;
 UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
+static Heap heap;
 
 /* USER CODE END PV */
 
@@ -55,11 +57,34 @@ static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
 static void MX_USART1_UART_Init(void);
 /* USER CODE BEGIN PFP */
+static void pack_u16_le(uint8_t *dst, uint16_t value);
+static void pack_u32_le(uint8_t *dst, uint32_t value);
+static void pack_u64_le(uint8_t *dst, uint64_t value);
 
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
+static void pack_u16_le(uint8_t *dst, uint16_t value)
+{
+  dst[0] = (uint8_t)(value & 0xFFu);
+  dst[1] = (uint8_t)((value >> 8u) & 0xFFu);
+}
+
+static void pack_u32_le(uint8_t *dst, uint32_t value)
+{
+  dst[0] = (uint8_t)(value & 0xFFu);
+  dst[1] = (uint8_t)((value >> 8u) & 0xFFu);
+  dst[2] = (uint8_t)((value >> 16u) & 0xFFu);
+  dst[3] = (uint8_t)((value >> 24u) & 0xFFu);
+}
+
+static void pack_u64_le(uint8_t *dst, uint64_t value)
+{
+  for (uint8_t i = 0u; i < 8u; ++i) {
+    dst[i] = (uint8_t)((value >> (8u * i)) & 0xFFu);
+  }
+}
 
 /* USER CODE END 0 */
 
@@ -95,10 +120,14 @@ int main(void)
   MX_USART2_UART_Init();
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
-  uint16_t data[MAX_PACKET_SIZE];
-  size_t size = 0;
+  heap_inicializar(&heap);
+  bench_timer_init();
+
+  uint8_t rx_buf[MAX_PACKET_SIZE];
+  uint8_t tx_buf[MAX_PACKET_SIZE];
+  SerialCommand cmd;
+  size_t size = 0u;
   ReceiveStatus r_status;
-  SendStatus s_status;
 
   /* USER CODE END 2 */
 
@@ -109,20 +138,112 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-	r_status = receive_packet(&huart2, &size, (uint8_t *) data);
-	if (r_status != RECEIVE_OK) {
-		// send_msg(&huart2, (uint8_t) r_status);
-		continue;
-	}
-	if (!heapsort_ordenar((int16_t *)data, size / 2)) {
-		// heapsort failed
-		send_msg(&huart2, UNKNOWN_ERROR);
-		continue;
-	}
-	// send ordered data
-	s_status = send_packet(&huart2, size, (uint8_t *) data);
-	if (s_status != SEND_OK)
-		send_msg(&huart2, (uint8_t) s_status);
+    r_status = receive_packet(&huart2, &cmd, &size, rx_buf);
+    if (r_status != RECEIVE_OK) {
+      if (r_status == RECEIVE_FAIL_END) {
+        tx_buf[0] = (uint8_t)ERR_CHECKSUM;
+        send_packet(&huart2, cmd, 1u, tx_buf);
+      }
+      continue;
+    }
+
+    switch (cmd) {
+      case CMD_PUSH: {
+        if (size != 2u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        int16_t valor = (int16_t)((uint16_t)rx_buf[0] | ((uint16_t)rx_buf[1] << 8u));
+        bench_timer_start();
+        bool ok = heap_inserir(&heap, valor);
+        bench_timer_stop_and_accumulate();
+        tx_buf[0] = ok ? (uint8_t)STATUS_OK : (uint8_t)ERR_OVERFLOW;
+        send_packet(&huart2, cmd, 1u, tx_buf);
+        break;
+      }
+
+      case CMD_POP: {
+        if (size != 0u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        int16_t maior = 0;
+        bench_timer_start();
+        bool ok = heap_remover_maximo(&heap, &maior);
+        bench_timer_stop_and_accumulate();
+        if (!ok) {
+          tx_buf[0] = (uint8_t)ERR_UNDERFLOW;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        tx_buf[0] = (uint8_t)STATUS_OK;
+        pack_u16_le(&tx_buf[1], (uint16_t)maior);
+        send_packet(&huart2, cmd, 3u, tx_buf);
+        break;
+      }
+
+      case CMD_GET_SIZE: {
+        if (size != 0u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        tx_buf[0] = (uint8_t)STATUS_OK;
+        pack_u16_le(&tx_buf[1], (uint16_t)heap.tamanho);
+        send_packet(&huart2, cmd, 3u, tx_buf);
+        break;
+      }
+
+      case CMD_GET_MAX_SIZE: {
+        if (size != 0u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        tx_buf[0] = (uint8_t)STATUS_OK;
+        pack_u16_le(&tx_buf[1], (uint16_t)HEAP_CAPACIDADE);
+        send_packet(&huart2, cmd, 3u, tx_buf);
+        break;
+      }
+
+      case CMD_CLEAR: {
+        if (size != 0u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        heap_inicializar(&heap);
+        bench_timer_reset_stats();
+        tx_buf[0] = (uint8_t)STATUS_OK;
+        send_packet(&huart2, cmd, 1u, tx_buf);
+        break;
+      }
+
+      case CMD_GET_STATS: {
+        if (size != 0u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        uint64_t total_cycles = 0u;
+        uint32_t op_count = 0u;
+        uint32_t sysclk_hz = 0u;
+        bench_timer_get_stats(&total_cycles, &op_count, &sysclk_hz);
+        tx_buf[0] = (uint8_t)STATUS_OK;
+        pack_u64_le(&tx_buf[1], total_cycles);
+        pack_u32_le(&tx_buf[9], op_count);
+        pack_u32_le(&tx_buf[13], sysclk_hz);
+        send_packet(&huart2, cmd, 17u, tx_buf);
+        break;
+      }
+
+      default:
+        tx_buf[0] = (uint8_t)ERR_INVALID_CMD;
+        send_packet(&huart2, cmd, 1u, tx_buf);
+        break;
+    }
   }
   /* USER CODE END 3 */
 }
