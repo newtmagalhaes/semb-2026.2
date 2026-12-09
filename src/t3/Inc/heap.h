@@ -7,10 +7,13 @@
 
 #define HEAP_CAPACIDADE 3000u
 
-/* Max-heap binaria, com capacidade fixa e sem alocacao dinamica. */
+/* Max-heap 4-aria com capacidade fixa, sem alocacao dinamica.
+ * Layout otimizado para Cortex-M0: tamanho no offset 0 (acesso imediato)
+ * e chaves int16_t mapeadas via XOR 0x8000 para uint16_t (habilita LDRH imediato).
+ */
 typedef struct {
-    int16_t dados[HEAP_CAPACIDADE];
     size_t tamanho;
+    uint16_t dados[HEAP_CAPACIDADE];
 } Heap;
 
 /* Todas as funcoes exigem um ponteiro Heap valido. */

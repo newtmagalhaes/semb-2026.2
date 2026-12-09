@@ -21,6 +21,7 @@ class SerialCommand(IntEnum):
     CMD_GET_MAX_SIZE = 0x04
     CMD_CLEAR = 0x05
     CMD_GET_STATS = 0x06
+    CMD_ENERGY_BURN = 0x07
 
 
 CMD_PUSH = SerialCommand.CMD_PUSH
@@ -29,6 +30,7 @@ CMD_GET_SIZE = SerialCommand.CMD_GET_SIZE
 CMD_GET_MAX_SIZE = SerialCommand.CMD_GET_MAX_SIZE
 CMD_CLEAR = SerialCommand.CMD_CLEAR
 CMD_GET_STATS = SerialCommand.CMD_GET_STATS
+CMD_ENERGY_BURN = SerialCommand.CMD_ENERGY_BURN
 
 
 class ClientUART:
@@ -147,6 +149,20 @@ class ClientUART:
             raise RuntimeError(f"GET_STATS failed with status {status}, len={len(resp)}")
         total_cycles, op_count, sysclk_hz = struct.unpack("<QII", resp[1:17])
         return total_cycles, op_count, sysclk_hz
+
+    def energy_burn(self, iterations: int = 500, timeout: float = 30.0) -> int:
+        prev_timeout = self.serial.timeout
+        self.serial.timeout = timeout
+        try:
+            payload = struct.pack("<H", iterations)
+            resp = self._request(SerialCommand.CMD_ENERGY_BURN, payload)
+        finally:
+            self.serial.timeout = prev_timeout
+        status = ProtocolStatus(resp[0])
+        if status != ProtocolStatus.STATUS_OK or len(resp) != 5:
+            raise RuntimeError(f"ENERGY_BURN failed with status {status}, len={len(resp)}")
+        (elapsed_ms,) = struct.unpack("<I", resp[1:5])
+        return elapsed_ms
 
     def sort_values(self, values: list[int]) -> list[int]:
         self.clear()

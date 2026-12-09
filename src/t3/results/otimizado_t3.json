@@ -1,0 +1,1351 @@
+{
+  "label": "Otimizado (4-ary Top-Down XOR Cortex-M0)",
+  "n_elements": 1000,
+  "multi_runs": 30,
+  "fixed_runs": 10,
+  "serial_port": "/dev/cu.usbmodem112103",
+  "optimizations": {
+    "-O0": {
+      "memory": {
+        "pc": {
+          "app_text_section": 2544,
+          "app_text_segment_total": 3041,
+          "app_cstring": 317,
+          "app_data_got": 48,
+          "app_bss": 18008,
+          "heap_obj_text": 1124
+        },
+        "stm32": {
+          "app_text": 11472,
+          "app_data": 12,
+          "app_bss": 7728,
+          "sections": {
+            "isr_vector": 192,
+            "text": 11216,
+            "rodata": 56,
+            "data": 12,
+            "bss": 6192,
+            "user_heap_stack": 1536
+          },
+          "heap_obj_text": 676,
+          "heap_obj_data": 0,
+          "heap_obj_bss": 0,
+          "heap_struct_bytes": 6004
+        }
+      },
+      "timing_multi": {
+        "pc_summary": {
+          "n_runs": 30,
+          "mean_us": 58.453,
+          "stdev_us": 1.138,
+          "min_us": 56.0,
+          "max_us": 60.958
+        },
+        "stm32_summary": {
+          "n_runs": 30,
+          "mean_us": 18690.008,
+          "stdev_us": 43.485,
+          "min_us": 18613.979,
+          "max_us": 18783.604
+        },
+        "stm32_cycles_mean": 897120.37,
+        "pc_runs": [
+          {
+            "run": 1,
+            "seed": 1,
+            "elapsed_ns": 58958,
+            "elapsed_us": 58.958,
+            "result_hash": "0x6131b8bf"
+          },
+          {
+            "run": 2,
+            "seed": 2,
+            "elapsed_ns": 58166,
+            "elapsed_us": 58.166,
+            "result_hash": "0xd7d5d1b8"
+          },
+          {
+            "run": 3,
+            "seed": 3,
+            "elapsed_ns": 58000,
+            "elapsed_us": 58.0,
+            "result_hash": "0xd738f9ac"
+          },
+          {
+            "run": 4,
+            "seed": 4,
+            "elapsed_ns": 56916,
+            "elapsed_us": 56.916,
+            "result_hash": "0x1293a90b"
+          },
+          {
+            "run": 5,
+            "seed": 5,
+            "elapsed_ns": 57791,
+            "elapsed_us": 57.791,
+            "result_hash": "0xe44f8f00"
+          },
+          {
+            "run": 6,
+            "seed": 6,
+            "elapsed_ns": 57458,
+            "elapsed_us": 57.458,
+            "result_hash": "0x5f3d9824"
+          },
+          {
+            "run": 7,
+            "seed": 7,
+            "elapsed_ns": 56000,
+            "elapsed_us": 56.0,
+            "result_hash": "0x9af59991"
+          },
+          {
+            "run": 8,
+            "seed": 8,
+            "elapsed_ns": 57833,
+            "elapsed_us": 57.833,
+            "result_hash": "0x374e5d2a"
+          },
+          {
+            "run": 9,
+            "seed": 9,
+            "elapsed_ns": 56500,
+            "elapsed_us": 56.5,
+            "result_hash": "0x2879434c"
+          },
+          {
+            "run": 10,
+            "seed": 10,
+            "elapsed_ns": 58833,
+            "elapsed_us": 58.833,
+            "result_hash": "0x4d512131"
+          },
+          {
+            "run": 11,
+            "seed": 11,
+            "elapsed_ns": 57917,
+            "elapsed_us": 57.917,
+            "result_hash": "0x3d207645"
+          },
+          {
+            "run": 12,
+            "seed": 12,
+            "elapsed_ns": 57041,
+            "elapsed_us": 57.041,
+            "result_hash": "0xe12558b3"
+          },
+          {
+            "run": 13,
+            "seed": 13,
+            "elapsed_ns": 59125,
+            "elapsed_us": 59.125,
+            "result_hash": "0x66298cc8"
+          },
+          {
+            "run": 14,
+            "seed": 14,
+            "elapsed_ns": 58208,
+            "elapsed_us": 58.208,
+            "result_hash": "0x6cd63b2f"
+          },
+          {
+            "run": 15,
+            "seed": 15,
+            "elapsed_ns": 58417,
+            "elapsed_us": 58.417,
+            "result_hash": "0x3dc2dc08"
+          },
+          {
+            "run": 16,
+            "seed": 16,
+            "elapsed_ns": 58500,
+            "elapsed_us": 58.5,
+            "result_hash": "0xbe6c73c9"
+          },
+          {
+            "run": 17,
+            "seed": 17,
+            "elapsed_ns": 59333,
+            "elapsed_us": 59.333,
+            "result_hash": "0x0d309bfd"
+          },
+          {
+            "run": 18,
+            "seed": 18,
+            "elapsed_ns": 59417,
+            "elapsed_us": 59.417,
+            "result_hash": "0x7b102f06"
+          },
+          {
+            "run": 19,
+            "seed": 19,
+            "elapsed_ns": 59083,
+            "elapsed_us": 59.083,
+            "result_hash": "0x1fa0a693"
+          },
+          {
+            "run": 20,
+            "seed": 20,
+            "elapsed_ns": 60416,
+            "elapsed_us": 60.416,
+            "result_hash": "0x5e69d666"
+          },
+          {
+            "run": 21,
+            "seed": 21,
+            "elapsed_ns": 56958,
+            "elapsed_us": 56.958,
+            "result_hash": "0xd482af62"
+          },
+          {
+            "run": 22,
+            "seed": 22,
+            "elapsed_ns": 58417,
+            "elapsed_us": 58.417,
+            "result_hash": "0x008f888d"
+          },
+          {
+            "run": 23,
+            "seed": 23,
+            "elapsed_ns": 59708,
+            "elapsed_us": 59.708,
+            "result_hash": "0x8fd369b5"
+          },
+          {
+            "run": 24,
+            "seed": 24,
+            "elapsed_ns": 57625,
+            "elapsed_us": 57.625,
+            "result_hash": "0xf0ef4a1c"
+          },
+          {
+            "run": 25,
+            "seed": 25,
+            "elapsed_ns": 59209,
+            "elapsed_us": 59.209,
+            "result_hash": "0x3100bfbd"
+          },
+          {
+            "run": 26,
+            "seed": 26,
+            "elapsed_ns": 59708,
+            "elapsed_us": 59.708,
+            "result_hash": "0xae175087"
+          },
+          {
+            "run": 27,
+            "seed": 27,
+            "elapsed_ns": 59000,
+            "elapsed_us": 59.0,
+            "result_hash": "0xd97892d2"
+          },
+          {
+            "run": 28,
+            "seed": 28,
+            "elapsed_ns": 58750,
+            "elapsed_us": 58.75,
+            "result_hash": "0x37dc5ab3"
+          },
+          {
+            "run": 29,
+            "seed": 29,
+            "elapsed_ns": 59333,
+            "elapsed_us": 59.333,
+            "result_hash": "0xbc91f1d7"
+          },
+          {
+            "run": 30,
+            "seed": 30,
+            "elapsed_ns": 60958,
+            "elapsed_us": 60.958,
+            "result_hash": "0x9b0b1d65"
+          }
+        ],
+        "stm32_runs": [
+          {
+            "run": 1,
+            "seed": 1,
+            "cycles": 893748,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18619.75,
+            "result_hash": "0x6131b8bf"
+          },
+          {
+            "run": 2,
+            "seed": 2,
+            "cycles": 896825,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18683.854,
+            "result_hash": "0xd7d5d1b8"
+          },
+          {
+            "run": 3,
+            "seed": 3,
+            "cycles": 898345,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18715.521,
+            "result_hash": "0xd738f9ac"
+          },
+          {
+            "run": 4,
+            "seed": 4,
+            "cycles": 898418,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18717.042,
+            "result_hash": "0x1293a90b"
+          },
+          {
+            "run": 5,
+            "seed": 5,
+            "cycles": 893471,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18613.979,
+            "result_hash": "0xe44f8f00"
+          },
+          {
+            "run": 6,
+            "seed": 6,
+            "cycles": 894373,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18632.771,
+            "result_hash": "0x5f3d9824"
+          },
+          {
+            "run": 7,
+            "seed": 7,
+            "cycles": 894922,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18644.208,
+            "result_hash": "0x9af59991"
+          },
+          {
+            "run": 8,
+            "seed": 8,
+            "cycles": 895744,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18661.333,
+            "result_hash": "0x374e5d2a"
+          },
+          {
+            "run": 9,
+            "seed": 9,
+            "cycles": 898195,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18712.396,
+            "result_hash": "0x2879434c"
+          },
+          {
+            "run": 10,
+            "seed": 10,
+            "cycles": 899494,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18739.458,
+            "result_hash": "0x4d512131"
+          },
+          {
+            "run": 11,
+            "seed": 11,
+            "cycles": 895933,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18665.271,
+            "result_hash": "0x3d207645"
+          },
+          {
+            "run": 12,
+            "seed": 12,
+            "cycles": 896242,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18671.708,
+            "result_hash": "0xe12558b3"
+          },
+          {
+            "run": 13,
+            "seed": 13,
+            "cycles": 898136,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18711.167,
+            "result_hash": "0x66298cc8"
+          },
+          {
+            "run": 14,
+            "seed": 14,
+            "cycles": 898030,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18708.958,
+            "result_hash": "0x6cd63b2f"
+          },
+          {
+            "run": 15,
+            "seed": 15,
+            "cycles": 896971,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18686.896,
+            "result_hash": "0x3dc2dc08"
+          },
+          {
+            "run": 16,
+            "seed": 16,
+            "cycles": 897860,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18705.417,
+            "result_hash": "0xbe6c73c9"
+          },
+          {
+            "run": 17,
+            "seed": 17,
+            "cycles": 894381,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18632.938,
+            "result_hash": "0x0d309bfd"
+          },
+          {
+            "run": 18,
+            "seed": 18,
+            "cycles": 901153,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18774.021,
+            "result_hash": "0x7b102f06"
+          },
+          {
+            "run": 19,
+            "seed": 19,
+            "cycles": 898897,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18727.021,
+            "result_hash": "0x1fa0a693"
+          },
+          {
+            "run": 20,
+            "seed": 20,
+            "cycles": 899560,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18740.833,
+            "result_hash": "0x5e69d666"
+          },
+          {
+            "run": 21,
+            "seed": 21,
+            "cycles": 894475,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18634.896,
+            "result_hash": "0xd482af62"
+          },
+          {
+            "run": 22,
+            "seed": 22,
+            "cycles": 896182,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18670.458,
+            "result_hash": "0x008f888d"
+          },
+          {
+            "run": 23,
+            "seed": 23,
+            "cycles": 897238,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18692.458,
+            "result_hash": "0x8fd369b5"
+          },
+          {
+            "run": 24,
+            "seed": 24,
+            "cycles": 896295,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18672.812,
+            "result_hash": "0xf0ef4a1c"
+          },
+          {
+            "run": 25,
+            "seed": 25,
+            "cycles": 898852,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18726.083,
+            "result_hash": "0x3100bfbd"
+          },
+          {
+            "run": 26,
+            "seed": 26,
+            "cycles": 895560,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18657.5,
+            "result_hash": "0xae175087"
+          },
+          {
+            "run": 27,
+            "seed": 27,
+            "cycles": 899140,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18732.083,
+            "result_hash": "0xd97892d2"
+          },
+          {
+            "run": 28,
+            "seed": 28,
+            "cycles": 895963,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18665.896,
+            "result_hash": "0x37dc5ab3"
+          },
+          {
+            "run": 29,
+            "seed": 29,
+            "cycles": 901613,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18783.604,
+            "result_hash": "0xbc91f1d7"
+          },
+          {
+            "run": 30,
+            "seed": 30,
+            "cycles": 897595,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18699.896,
+            "result_hash": "0x9b0b1d65"
+          }
+        ]
+      },
+      "timing_fixed": {
+        "pc_summary": {
+          "n_runs": 10,
+          "mean_us": 26.821,
+          "stdev_us": 12.734,
+          "min_us": 19.625,
+          "max_us": 58.209
+        },
+        "stm32_summary": {
+          "n_runs": 10,
+          "mean_us": 18703.585,
+          "stdev_us": 5.642,
+          "min_us": 18693.479,
+          "max_us": 18712.208
+        },
+        "stm32_cycles_mean": 897772.1,
+        "pc_runs": [
+          {
+            "run": 1,
+            "seed": 42,
+            "elapsed_ns": 58209,
+            "elapsed_us": 58.209,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 2,
+            "seed": 42,
+            "elapsed_ns": 40541,
+            "elapsed_us": 40.541,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 3,
+            "seed": 42,
+            "elapsed_ns": 26125,
+            "elapsed_us": 26.125,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 4,
+            "seed": 42,
+            "elapsed_ns": 21375,
+            "elapsed_us": 21.375,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 5,
+            "seed": 42,
+            "elapsed_ns": 21584,
+            "elapsed_us": 21.584,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 6,
+            "seed": 42,
+            "elapsed_ns": 20416,
+            "elapsed_us": 20.416,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 7,
+            "seed": 42,
+            "elapsed_ns": 19917,
+            "elapsed_us": 19.917,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 8,
+            "seed": 42,
+            "elapsed_ns": 19708,
+            "elapsed_us": 19.708,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 9,
+            "seed": 42,
+            "elapsed_ns": 19625,
+            "elapsed_us": 19.625,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 10,
+            "seed": 42,
+            "elapsed_ns": 20708,
+            "elapsed_us": 20.708,
+            "result_hash": "0xfd958a43"
+          }
+        ],
+        "stm32_runs": [
+          {
+            "run": 1,
+            "seed": 42,
+            "cycles": 897819,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18704.562,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 2,
+            "seed": 42,
+            "cycles": 897813,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18704.438,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 3,
+            "seed": 42,
+            "cycles": 897287,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18693.479,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 4,
+            "seed": 42,
+            "cycles": 897433,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18696.521,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 5,
+            "seed": 42,
+            "cycles": 898099,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18710.396,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 6,
+            "seed": 42,
+            "cycles": 897814,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18704.458,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 7,
+            "seed": 42,
+            "cycles": 897880,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18705.833,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 8,
+            "seed": 42,
+            "cycles": 897730,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18702.708,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 9,
+            "seed": 42,
+            "cycles": 897660,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18701.25,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 10,
+            "seed": 42,
+            "cycles": 898186,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 18712.208,
+            "result_hash": "0xfd958a43"
+          }
+        ]
+      }
+    },
+    "-O2": {
+      "memory": {
+        "pc": {
+          "app_text_section": 1232,
+          "app_text_segment_total": 1716,
+          "app_cstring": 316,
+          "app_data_got": 56,
+          "app_bss": 18008,
+          "heap_obj_text": 440
+        },
+        "stm32": {
+          "app_text": 7336,
+          "app_data": 12,
+          "app_bss": 7728,
+          "sections": {
+            "isr_vector": 192,
+            "text": 7044,
+            "rodata": 92,
+            "data": 12,
+            "bss": 6192,
+            "user_heap_stack": 1536
+          },
+          "heap_obj_text": 292,
+          "heap_obj_data": 0,
+          "heap_obj_bss": 0,
+          "heap_struct_bytes": 6004
+        }
+      },
+      "timing_multi": {
+        "pc_summary": {
+          "n_runs": 30,
+          "mean_us": 47.925,
+          "stdev_us": 1.481,
+          "min_us": 46.458,
+          "max_us": 55.25
+        },
+        "stm32_summary": {
+          "n_runs": 30,
+          "mean_us": 7409.245,
+          "stdev_us": 15.63,
+          "min_us": 7381.917,
+          "max_us": 7443.25
+        },
+        "stm32_cycles_mean": 355643.77,
+        "pc_runs": [
+          {
+            "run": 1,
+            "seed": 1,
+            "elapsed_ns": 47708,
+            "elapsed_us": 47.708,
+            "result_hash": "0x6131b8bf"
+          },
+          {
+            "run": 2,
+            "seed": 2,
+            "elapsed_ns": 47917,
+            "elapsed_us": 47.917,
+            "result_hash": "0xd7d5d1b8"
+          },
+          {
+            "run": 3,
+            "seed": 3,
+            "elapsed_ns": 47916,
+            "elapsed_us": 47.916,
+            "result_hash": "0xd738f9ac"
+          },
+          {
+            "run": 4,
+            "seed": 4,
+            "elapsed_ns": 47875,
+            "elapsed_us": 47.875,
+            "result_hash": "0x1293a90b"
+          },
+          {
+            "run": 5,
+            "seed": 5,
+            "elapsed_ns": 47333,
+            "elapsed_us": 47.333,
+            "result_hash": "0xe44f8f00"
+          },
+          {
+            "run": 6,
+            "seed": 6,
+            "elapsed_ns": 47083,
+            "elapsed_us": 47.083,
+            "result_hash": "0x5f3d9824"
+          },
+          {
+            "run": 7,
+            "seed": 7,
+            "elapsed_ns": 47500,
+            "elapsed_us": 47.5,
+            "result_hash": "0x9af59991"
+          },
+          {
+            "run": 8,
+            "seed": 8,
+            "elapsed_ns": 47542,
+            "elapsed_us": 47.542,
+            "result_hash": "0x374e5d2a"
+          },
+          {
+            "run": 9,
+            "seed": 9,
+            "elapsed_ns": 47667,
+            "elapsed_us": 47.667,
+            "result_hash": "0x2879434c"
+          },
+          {
+            "run": 10,
+            "seed": 10,
+            "elapsed_ns": 47916,
+            "elapsed_us": 47.916,
+            "result_hash": "0x4d512131"
+          },
+          {
+            "run": 11,
+            "seed": 11,
+            "elapsed_ns": 48333,
+            "elapsed_us": 48.333,
+            "result_hash": "0x3d207645"
+          },
+          {
+            "run": 12,
+            "seed": 12,
+            "elapsed_ns": 47916,
+            "elapsed_us": 47.916,
+            "result_hash": "0xe12558b3"
+          },
+          {
+            "run": 13,
+            "seed": 13,
+            "elapsed_ns": 46958,
+            "elapsed_us": 46.958,
+            "result_hash": "0x66298cc8"
+          },
+          {
+            "run": 14,
+            "seed": 14,
+            "elapsed_ns": 48250,
+            "elapsed_us": 48.25,
+            "result_hash": "0x6cd63b2f"
+          },
+          {
+            "run": 15,
+            "seed": 15,
+            "elapsed_ns": 47125,
+            "elapsed_us": 47.125,
+            "result_hash": "0x3dc2dc08"
+          },
+          {
+            "run": 16,
+            "seed": 16,
+            "elapsed_ns": 48542,
+            "elapsed_us": 48.542,
+            "result_hash": "0xbe6c73c9"
+          },
+          {
+            "run": 17,
+            "seed": 17,
+            "elapsed_ns": 55250,
+            "elapsed_us": 55.25,
+            "result_hash": "0x0d309bfd"
+          },
+          {
+            "run": 18,
+            "seed": 18,
+            "elapsed_ns": 48584,
+            "elapsed_us": 48.584,
+            "result_hash": "0x7b102f06"
+          },
+          {
+            "run": 19,
+            "seed": 19,
+            "elapsed_ns": 47625,
+            "elapsed_us": 47.625,
+            "result_hash": "0x1fa0a693"
+          },
+          {
+            "run": 20,
+            "seed": 20,
+            "elapsed_ns": 48000,
+            "elapsed_us": 48.0,
+            "result_hash": "0x5e69d666"
+          },
+          {
+            "run": 21,
+            "seed": 21,
+            "elapsed_ns": 46458,
+            "elapsed_us": 46.458,
+            "result_hash": "0xd482af62"
+          },
+          {
+            "run": 22,
+            "seed": 22,
+            "elapsed_ns": 47625,
+            "elapsed_us": 47.625,
+            "result_hash": "0x008f888d"
+          },
+          {
+            "run": 23,
+            "seed": 23,
+            "elapsed_ns": 46708,
+            "elapsed_us": 46.708,
+            "result_hash": "0x8fd369b5"
+          },
+          {
+            "run": 24,
+            "seed": 24,
+            "elapsed_ns": 47042,
+            "elapsed_us": 47.042,
+            "result_hash": "0xf0ef4a1c"
+          },
+          {
+            "run": 25,
+            "seed": 25,
+            "elapsed_ns": 47958,
+            "elapsed_us": 47.958,
+            "result_hash": "0x3100bfbd"
+          },
+          {
+            "run": 26,
+            "seed": 26,
+            "elapsed_ns": 47333,
+            "elapsed_us": 47.333,
+            "result_hash": "0xae175087"
+          },
+          {
+            "run": 27,
+            "seed": 27,
+            "elapsed_ns": 48250,
+            "elapsed_us": 48.25,
+            "result_hash": "0xd97892d2"
+          },
+          {
+            "run": 28,
+            "seed": 28,
+            "elapsed_ns": 47208,
+            "elapsed_us": 47.208,
+            "result_hash": "0x37dc5ab3"
+          },
+          {
+            "run": 29,
+            "seed": 29,
+            "elapsed_ns": 48333,
+            "elapsed_us": 48.333,
+            "result_hash": "0xbc91f1d7"
+          },
+          {
+            "run": 30,
+            "seed": 30,
+            "elapsed_ns": 47791,
+            "elapsed_us": 47.791,
+            "result_hash": "0x9b0b1d65"
+          }
+        ],
+        "stm32_runs": [
+          {
+            "run": 1,
+            "seed": 1,
+            "cycles": 354444,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7384.25,
+            "result_hash": "0x6131b8bf"
+          },
+          {
+            "run": 2,
+            "seed": 2,
+            "cycles": 355226,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7400.542,
+            "result_hash": "0xd7d5d1b8"
+          },
+          {
+            "run": 3,
+            "seed": 3,
+            "cycles": 356312,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7423.167,
+            "result_hash": "0xd738f9ac"
+          },
+          {
+            "run": 4,
+            "seed": 4,
+            "cycles": 356276,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7422.417,
+            "result_hash": "0x1293a90b"
+          },
+          {
+            "run": 5,
+            "seed": 5,
+            "cycles": 354332,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7381.917,
+            "result_hash": "0xe44f8f00"
+          },
+          {
+            "run": 6,
+            "seed": 6,
+            "cycles": 354705,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7389.688,
+            "result_hash": "0x5f3d9824"
+          },
+          {
+            "run": 7,
+            "seed": 7,
+            "cycles": 355274,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7401.542,
+            "result_hash": "0x9af59991"
+          },
+          {
+            "run": 8,
+            "seed": 8,
+            "cycles": 354909,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7393.938,
+            "result_hash": "0x374e5d2a"
+          },
+          {
+            "run": 9,
+            "seed": 9,
+            "cycles": 356047,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7417.646,
+            "result_hash": "0x2879434c"
+          },
+          {
+            "run": 10,
+            "seed": 10,
+            "cycles": 356600,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7429.167,
+            "result_hash": "0x4d512131"
+          },
+          {
+            "run": 11,
+            "seed": 11,
+            "cycles": 355587,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7408.062,
+            "result_hash": "0x3d207645"
+          },
+          {
+            "run": 12,
+            "seed": 12,
+            "cycles": 355417,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7404.521,
+            "result_hash": "0xe12558b3"
+          },
+          {
+            "run": 13,
+            "seed": 13,
+            "cycles": 356155,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7419.896,
+            "result_hash": "0x66298cc8"
+          },
+          {
+            "run": 14,
+            "seed": 14,
+            "cycles": 356064,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7418.0,
+            "result_hash": "0x6cd63b2f"
+          },
+          {
+            "run": 15,
+            "seed": 15,
+            "cycles": 355472,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7405.667,
+            "result_hash": "0x3dc2dc08"
+          },
+          {
+            "run": 16,
+            "seed": 16,
+            "cycles": 355760,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7411.667,
+            "result_hash": "0xbe6c73c9"
+          },
+          {
+            "run": 17,
+            "seed": 17,
+            "cycles": 354508,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7385.583,
+            "result_hash": "0x0d309bfd"
+          },
+          {
+            "run": 18,
+            "seed": 18,
+            "cycles": 357134,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7440.292,
+            "result_hash": "0x7b102f06"
+          },
+          {
+            "run": 19,
+            "seed": 19,
+            "cycles": 356098,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7418.708,
+            "result_hash": "0x1fa0a693"
+          },
+          {
+            "run": 20,
+            "seed": 20,
+            "cycles": 356380,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7424.583,
+            "result_hash": "0x5e69d666"
+          },
+          {
+            "run": 21,
+            "seed": 21,
+            "cycles": 354801,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7391.688,
+            "result_hash": "0xd482af62"
+          },
+          {
+            "run": 22,
+            "seed": 22,
+            "cycles": 355092,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7397.75,
+            "result_hash": "0x008f888d"
+          },
+          {
+            "run": 23,
+            "seed": 23,
+            "cycles": 355575,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7407.812,
+            "result_hash": "0x8fd369b5"
+          },
+          {
+            "run": 24,
+            "seed": 24,
+            "cycles": 355338,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7402.875,
+            "result_hash": "0xf0ef4a1c"
+          },
+          {
+            "run": 25,
+            "seed": 25,
+            "cycles": 356068,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7418.083,
+            "result_hash": "0x3100bfbd"
+          },
+          {
+            "run": 26,
+            "seed": 26,
+            "cycles": 355202,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7400.042,
+            "result_hash": "0xae175087"
+          },
+          {
+            "run": 27,
+            "seed": 27,
+            "cycles": 356255,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7421.979,
+            "result_hash": "0xd97892d2"
+          },
+          {
+            "run": 28,
+            "seed": 28,
+            "cycles": 355231,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7400.646,
+            "result_hash": "0x37dc5ab3"
+          },
+          {
+            "run": 29,
+            "seed": 29,
+            "cycles": 357276,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7443.25,
+            "result_hash": "0xbc91f1d7"
+          },
+          {
+            "run": 30,
+            "seed": 30,
+            "cycles": 355775,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7411.979,
+            "result_hash": "0x9b0b1d65"
+          }
+        ]
+      },
+      "timing_fixed": {
+        "pc_summary": {
+          "n_runs": 10,
+          "mean_us": 23.817,
+          "stdev_us": 3.177,
+          "min_us": 22.0,
+          "max_us": 32.167
+        },
+        "stm32_summary": {
+          "n_runs": 10,
+          "mean_us": 7413.365,
+          "stdev_us": 3.206,
+          "min_us": 7409.875,
+          "max_us": 7420.042
+        },
+        "stm32_cycles_mean": 355841.5,
+        "pc_runs": [
+          {
+            "run": 1,
+            "seed": 42,
+            "elapsed_ns": 32167,
+            "elapsed_us": 32.167,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 2,
+            "seed": 42,
+            "elapsed_ns": 26041,
+            "elapsed_us": 26.041,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 3,
+            "seed": 42,
+            "elapsed_ns": 23583,
+            "elapsed_us": 23.583,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 4,
+            "seed": 42,
+            "elapsed_ns": 23084,
+            "elapsed_us": 23.084,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 5,
+            "seed": 42,
+            "elapsed_ns": 22541,
+            "elapsed_us": 22.541,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 6,
+            "seed": 42,
+            "elapsed_ns": 22208,
+            "elapsed_us": 22.208,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 7,
+            "seed": 42,
+            "elapsed_ns": 22167,
+            "elapsed_us": 22.167,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 8,
+            "seed": 42,
+            "elapsed_ns": 22125,
+            "elapsed_us": 22.125,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 9,
+            "seed": 42,
+            "elapsed_ns": 22250,
+            "elapsed_us": 22.25,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 10,
+            "seed": 42,
+            "elapsed_ns": 22000,
+            "elapsed_us": 22.0,
+            "result_hash": "0xfd958a43"
+          }
+        ],
+        "stm32_runs": [
+          {
+            "run": 1,
+            "seed": 42,
+            "cycles": 355679,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7409.979,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 2,
+            "seed": 42,
+            "cycles": 355981,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7416.271,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 3,
+            "seed": 42,
+            "cycles": 355919,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7414.979,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 4,
+            "seed": 42,
+            "cycles": 355860,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7413.75,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 5,
+            "seed": 42,
+            "cycles": 355801,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7412.521,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 6,
+            "seed": 42,
+            "cycles": 355674,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7409.875,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 7,
+            "seed": 42,
+            "cycles": 355679,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7409.979,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 8,
+            "seed": 42,
+            "cycles": 355860,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7413.75,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 9,
+            "seed": 42,
+            "cycles": 356162,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7420.042,
+            "result_hash": "0xfd958a43"
+          },
+          {
+            "run": 10,
+            "seed": 42,
+            "cycles": 355800,
+            "sysclk_hz": 48000000,
+            "elapsed_us": 7412.5,
+            "result_hash": "0xfd958a43"
+          }
+        ]
+      }
+    }
+  }
+}

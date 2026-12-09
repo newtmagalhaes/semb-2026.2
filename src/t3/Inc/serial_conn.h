@@ -40,6 +40,7 @@ typedef enum {
     CMD_GET_MAX_SIZE = 0x04,
     CMD_CLEAR = 0x05,
     CMD_GET_STATS = 0x06,
+    CMD_ENERGY_BURN = 0x07,
 } SerialCommand;
 
 ReceiveStatus receive_packet(UART_HandleTypeDef *uart, SerialCommand *cmd, size_t *size, uint8_t data[]);

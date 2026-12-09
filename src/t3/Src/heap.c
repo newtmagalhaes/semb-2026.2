@@ -2,82 +2,115 @@
 
 void heap_inicializar(Heap *heap)
 {
-    heap->tamanho = 0;
+    heap->tamanho = 0u;
 }
 
 bool heap_esta_vazia(const Heap *heap)
 {
-    return heap->tamanho == 0;
+    return heap->tamanho == 0u;
 }
 
-/** Insere elemento na Heap
- * @param heap ponteiro para heap válida
- * @param valor valor a ser inserido na heap
- * @return retorna `true` caso operação tenha sido concluída com éxito.
- * 
- * Começa da ultima posição, checa se o pai é maior ou igual a valor, caso não: desce
- * ele e repete o processo com a posição dele.
- * No fim, insere valor na posição vaga.
+/** Insere elemento em uma Max-Heap 4-aria otimizada para Cortex-M0.
+ * Usa shifts (>> 2), tamanho no offset 0 e chaves uint16_t (valor ^ 0x8000).
  */
 bool heap_inserir(Heap *heap, int16_t valor)
 {
-    if (heap->tamanho == HEAP_CAPACIDADE) {
+    size_t indice = heap->tamanho;
+    if (indice == HEAP_CAPACIDADE) {
         return false;
     }
 
-    size_t indice = heap->tamanho++;
-    while (indice > 0) {
-        size_t pai = (indice - 1u) / 2u;
-        if (heap->dados[pai] >= valor) {
+    heap->tamanho = indice + 1u;
+    uint16_t uval = (uint16_t)((uint16_t)valor ^ 0x8000u);
+    uint16_t *dados = heap->dados;
+
+    while (indice > 0u) {
+        size_t pai = (indice - 1u) >> 2u;
+        uint16_t vp = dados[pai];
+        if (vp >= uval) {
             break;
         }
-        heap->dados[indice] = heap->dados[pai];
+        dados[indice] = vp;
         indice = pai;
     }
-    heap->dados[indice] = valor;
+
+    dados[indice] = uval;
     return true;
 }
 
-/** Remove elemento da Heap
- * @param heap ponteiro para heap válida
- * @param maior ponteiro para variável externa que guarde o valor removido da heap
- * @return retorna `true` caso operação tenha sido concluída com éxito.
- * 
- * Guarda o valor a ser removido na variável `maior`.
- * Começando da posição inicial da heap, escolhe o maior filho para ocupar o
- * lugar do pai removido e repete o processo para a posição vaga deixada pelo
- * filho movido enquanto o filho for maior que o ultimo elemento, e caso não
- * seja, o ultimo elemento toma o lugar vago do pai.
+/** Remove o maior elemento da Max-Heap 4-aria (top-down com baixa pressao de registradores).
+ * Usa busca sequencial nos 4 filhos contiguos via LDRH com offset imediato (#0/#2/#4/#6),
+ * evitando spills de registradores no Cortex-M0.
  */
 bool heap_remover_maximo(Heap *heap, int16_t *maior)
 {
-    if (heap_esta_vazia(heap)) {
+    size_t n = heap->tamanho;
+    if (n == 0u) {
         return false;
     }
 
-    *maior = heap->dados[0];
-    size_t restantes = --heap->tamanho;
-    if (restantes == 0) {
+    uint16_t *dados = heap->dados;
+    *maior = (int16_t)(dados[0] ^ 0x8000u);
+    n -= 1u;
+    heap->tamanho = n;
+    if (n == 0u) {
         return true;
     }
 
-    int32_t ultimo = heap->dados[restantes];
-    size_t pai = 0;
+    uint16_t ultimo = dados[n];
+    size_t pai = 0u;
+    size_t c = 1u;
 
-    /* O limite fixo (8000) tambem impede overflow em 2*pai+1. */
-    while (2u * pai + 1u < restantes) {
-        size_t filho = 2u * pai + 1u;
-        if (filho + 1u < restantes &&
-            heap->dados[filho + 1u] > heap->dados[filho]) {
-            ++filho;
-        }
-        if (ultimo >= heap->dados[filho]) {
-            break;
-        }
-        heap->dados[pai] = heap->dados[filho];
-        pai = filho;
+    if (n > 4u) {
+        size_t limit = n - 4u;
+        do {
+            uint16_t *p = dados + c;
+            uint16_t best = p[0];
+            size_t bi = c;
+
+            uint16_t v = p[1];
+            if (v > best) {
+                best = v;
+                bi = c + 1u;
+            }
+            v = p[2];
+            if (v > best) {
+                best = v;
+                bi = c + 2u;
+            }
+            v = p[3];
+            if (v > best) {
+                best = v;
+                bi = c + 3u;
+            }
+
+            if (ultimo >= best) {
+                dados[pai] = ultimo;
+                return true;
+            }
+
+            dados[pai] = best;
+            pai = bi;
+            c = (bi << 2u) + 1u;
+        } while (c <= limit);
     }
 
-    heap->dados[pai] = ultimo;
+    if (c < n) {
+        uint16_t best = dados[c];
+        size_t bi = c;
+        while (++c < n) {
+            uint16_t v = dados[c];
+            if (v > best) {
+                best = v;
+                bi = c;
+            }
+        }
+        if (best > ultimo) {
+            dados[pai] = best;
+            pai = bi;
+        }
+    }
+
+    dados[pai] = ultimo;
     return true;
 }
