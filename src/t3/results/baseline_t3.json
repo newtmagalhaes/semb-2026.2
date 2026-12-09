@@ -1,4 +1,5 @@
 {
+  "label": "Baseline (Binary Heap)",
   "n_elements": 1000,
   "multi_runs": 30,
   "fixed_runs": 10,
@@ -15,15 +16,15 @@
           "heap_obj_text": 712
         },
         "stm32": {
-          "app_text": 11412,
+          "app_text": 11232,
           "app_data": 12,
-          "app_bss": 7864,
+          "app_bss": 7728,
           "sections": {
             "isr_vector": 192,
-            "text": 11156,
+            "text": 10976,
             "rodata": 56,
             "data": 12,
-            "bss": 6328,
+            "bss": 6192,
             "user_heap_stack": 1536
           },
           "heap_obj_text": 404,
@@ -35,228 +36,228 @@
       "timing_multi": {
         "pc_summary": {
           "n_runs": 30,
-          "mean_us": 176.896,
-          "stdev_us": 31.75,
-          "min_us": 151.0,
-          "max_us": 259.208
+          "mean_us": 122.345,
+          "stdev_us": 5.059,
+          "min_us": 117.792,
+          "max_us": 139.375
         },
         "stm32_summary": {
           "n_runs": 30,
-          "mean_us": 19617.036,
-          "stdev_us": 43.948,
-          "min_us": 19517.854,
-          "max_us": 19716.625
+          "mean_us": 19678.165,
+          "stdev_us": 43.611,
+          "min_us": 19578.5,
+          "max_us": 19777.479
         },
-        "stm32_cycles_mean": 941617.73,
+        "stm32_cycles_mean": 944551.9,
         "pc_runs": [
           {
             "run": 1,
             "seed": 1,
-            "elapsed_ns": 231333,
-            "elapsed_us": 231.333,
+            "elapsed_ns": 125500,
+            "elapsed_us": 125.5,
             "result_hash": "0x6131b8bf"
           },
           {
             "run": 2,
             "seed": 2,
-            "elapsed_ns": 247166,
-            "elapsed_us": 247.166,
+            "elapsed_ns": 139375,
+            "elapsed_us": 139.375,
             "result_hash": "0xd7d5d1b8"
           },
           {
             "run": 3,
             "seed": 3,
-            "elapsed_ns": 259208,
-            "elapsed_us": 259.208,
+            "elapsed_ns": 120208,
+            "elapsed_us": 120.208,
             "result_hash": "0xd738f9ac"
           },
           {
             "run": 4,
             "seed": 4,
-            "elapsed_ns": 231500,
-            "elapsed_us": 231.5,
+            "elapsed_ns": 132334,
+            "elapsed_us": 132.334,
             "result_hash": "0x1293a90b"
           },
           {
             "run": 5,
             "seed": 5,
-            "elapsed_ns": 229375,
-            "elapsed_us": 229.375,
+            "elapsed_ns": 120750,
+            "elapsed_us": 120.75,
             "result_hash": "0xe44f8f00"
           },
           {
             "run": 6,
             "seed": 6,
-            "elapsed_ns": 182875,
-            "elapsed_us": 182.875,
+            "elapsed_ns": 118917,
+            "elapsed_us": 118.917,
             "result_hash": "0x5f3d9824"
           },
           {
             "run": 7,
             "seed": 7,
-            "elapsed_ns": 181500,
-            "elapsed_us": 181.5,
+            "elapsed_ns": 118291,
+            "elapsed_us": 118.291,
             "result_hash": "0x9af59991"
           },
           {
             "run": 8,
             "seed": 8,
-            "elapsed_ns": 181334,
-            "elapsed_us": 181.334,
+            "elapsed_ns": 119375,
+            "elapsed_us": 119.375,
             "result_hash": "0x374e5d2a"
           },
           {
             "run": 9,
             "seed": 9,
-            "elapsed_ns": 183333,
-            "elapsed_us": 183.333,
+            "elapsed_ns": 123625,
+            "elapsed_us": 123.625,
             "result_hash": "0x2879434c"
           },
           {
             "run": 10,
             "seed": 10,
-            "elapsed_ns": 181958,
-            "elapsed_us": 181.958,
+            "elapsed_ns": 118625,
+            "elapsed_us": 118.625,
             "result_hash": "0x4d512131"
           },
           {
             "run": 11,
             "seed": 11,
-            "elapsed_ns": 180250,
-            "elapsed_us": 180.25,
+            "elapsed_ns": 121542,
+            "elapsed_us": 121.542,
             "result_hash": "0x3d207645"
           },
           {
             "run": 12,
             "seed": 12,
-            "elapsed_ns": 180584,
-            "elapsed_us": 180.584,
+            "elapsed_ns": 120459,
+            "elapsed_us": 120.459,
             "result_hash": "0xe12558b3"
           },
           {
             "run": 13,
             "seed": 13,
-            "elapsed_ns": 180958,
-            "elapsed_us": 180.958,
+            "elapsed_ns": 118416,
+            "elapsed_us": 118.416,
             "result_hash": "0x66298cc8"
           },
           {
             "run": 14,
             "seed": 14,
-            "elapsed_ns": 180583,
-            "elapsed_us": 180.583,
+            "elapsed_ns": 117792,
+            "elapsed_us": 117.792,
             "result_hash": "0x6cd63b2f"
           },
           {
             "run": 15,
             "seed": 15,
-            "elapsed_ns": 180500,
-            "elapsed_us": 180.5,
+            "elapsed_ns": 120250,
+            "elapsed_us": 120.25,
             "result_hash": "0x3dc2dc08"
           },
           {
             "run": 16,
             "seed": 16,
-            "elapsed_ns": 154125,
-            "elapsed_us": 154.125,
+            "elapsed_ns": 119584,
+            "elapsed_us": 119.584,
             "result_hash": "0xbe6c73c9"
           },
           {
             "run": 17,
             "seed": 17,
-            "elapsed_ns": 152583,
-            "elapsed_us": 152.583,
+            "elapsed_ns": 118583,
+            "elapsed_us": 118.583,
             "result_hash": "0x0d309bfd"
           },
           {
             "run": 18,
             "seed": 18,
-            "elapsed_ns": 154458,
-            "elapsed_us": 154.458,
+            "elapsed_ns": 129375,
+            "elapsed_us": 129.375,
             "result_hash": "0x7b102f06"
           },
           {
             "run": 19,
             "seed": 19,
-            "elapsed_ns": 153375,
-            "elapsed_us": 153.375,
+            "elapsed_ns": 118958,
+            "elapsed_us": 118.958,
             "result_hash": "0x1fa0a693"
           },
           {
             "run": 20,
             "seed": 20,
-            "elapsed_ns": 154667,
-            "elapsed_us": 154.667,
+            "elapsed_ns": 123750,
+            "elapsed_us": 123.75,
             "result_hash": "0x5e69d666"
           },
           {
             "run": 21,
             "seed": 21,
-            "elapsed_ns": 152625,
-            "elapsed_us": 152.625,
+            "elapsed_ns": 127500,
+            "elapsed_us": 127.5,
             "result_hash": "0xd482af62"
           },
           {
             "run": 22,
             "seed": 22,
-            "elapsed_ns": 153167,
-            "elapsed_us": 153.167,
+            "elapsed_ns": 118584,
+            "elapsed_us": 118.584,
             "result_hash": "0x008f888d"
           },
           {
             "run": 23,
             "seed": 23,
-            "elapsed_ns": 151042,
-            "elapsed_us": 151.042,
+            "elapsed_ns": 121625,
+            "elapsed_us": 121.625,
             "result_hash": "0x8fd369b5"
           },
           {
             "run": 24,
             "seed": 24,
-            "elapsed_ns": 152500,
-            "elapsed_us": 152.5,
+            "elapsed_ns": 128792,
+            "elapsed_us": 128.792,
             "result_hash": "0xf0ef4a1c"
           },
           {
             "run": 25,
             "seed": 25,
-            "elapsed_ns": 153917,
-            "elapsed_us": 153.917,
+            "elapsed_ns": 118917,
+            "elapsed_us": 118.917,
             "result_hash": "0x3100bfbd"
           },
           {
             "run": 26,
             "seed": 26,
-            "elapsed_ns": 152708,
-            "elapsed_us": 152.708,
+            "elapsed_ns": 121167,
+            "elapsed_us": 121.167,
             "result_hash": "0xae175087"
           },
           {
             "run": 27,
             "seed": 27,
-            "elapsed_ns": 151834,
-            "elapsed_us": 151.834,
+            "elapsed_ns": 124500,
+            "elapsed_us": 124.5,
             "result_hash": "0xd97892d2"
           },
           {
             "run": 28,
             "seed": 28,
-            "elapsed_ns": 151000,
-            "elapsed_us": 151.0,
+            "elapsed_ns": 126875,
+            "elapsed_us": 126.875,
             "result_hash": "0x37dc5ab3"
           },
           {
             "run": 29,
             "seed": 29,
-            "elapsed_ns": 153083,
-            "elapsed_us": 153.083,
+            "elapsed_ns": 118042,
+            "elapsed_us": 118.042,
             "result_hash": "0xbc91f1d7"
           },
           {
             "run": 30,
             "seed": 30,
-            "elapsed_ns": 153333,
-            "elapsed_us": 153.333,
+            "elapsed_ns": 118625,
+            "elapsed_us": 118.625,
             "result_hash": "0x9b0b1d65"
           }
         ],
@@ -264,241 +265,241 @@
           {
             "run": 1,
             "seed": 1,
-            "cycles": 939227,
+            "cycles": 942222,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19567.229,
+            "elapsed_us": 19629.625,
             "result_hash": "0x6131b8bf"
           },
           {
             "run": 2,
             "seed": 2,
-            "cycles": 940610,
+            "cycles": 943392,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19596.042,
+            "elapsed_us": 19654.0,
             "result_hash": "0xd7d5d1b8"
           },
           {
             "run": 3,
             "seed": 3,
-            "cycles": 943872,
+            "cycles": 946940,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19664.0,
+            "elapsed_us": 19727.917,
             "result_hash": "0xd738f9ac"
           },
           {
             "run": 4,
             "seed": 4,
-            "cycles": 943804,
+            "cycles": 946953,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19662.583,
+            "elapsed_us": 19728.188,
             "result_hash": "0x1293a90b"
           },
           {
             "run": 5,
             "seed": 5,
-            "cycles": 936857,
+            "cycles": 939768,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19517.854,
+            "elapsed_us": 19578.5,
             "result_hash": "0xe44f8f00"
           },
           {
             "run": 6,
             "seed": 6,
-            "cycles": 942114,
+            "cycles": 945186,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19627.375,
+            "elapsed_us": 19691.375,
             "result_hash": "0x5f3d9824"
           },
           {
             "run": 7,
             "seed": 7,
-            "cycles": 940723,
+            "cycles": 943340,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19598.396,
+            "elapsed_us": 19652.917,
             "result_hash": "0x9af59991"
           },
           {
             "run": 8,
             "seed": 8,
-            "cycles": 942234,
+            "cycles": 945092,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19629.875,
+            "elapsed_us": 19689.417,
             "result_hash": "0x374e5d2a"
           },
           {
             "run": 9,
             "seed": 9,
-            "cycles": 943294,
+            "cycles": 946749,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19651.958,
+            "elapsed_us": 19723.938,
             "result_hash": "0x2879434c"
           },
           {
             "run": 10,
             "seed": 10,
-            "cycles": 942050,
+            "cycles": 945052,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19626.042,
+            "elapsed_us": 19688.583,
             "result_hash": "0x4d512131"
           },
           {
             "run": 11,
             "seed": 11,
-            "cycles": 942579,
+            "cycles": 944982,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19637.062,
+            "elapsed_us": 19687.125,
             "result_hash": "0x3d207645"
           },
           {
             "run": 12,
             "seed": 12,
-            "cycles": 940289,
+            "cycles": 944027,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19589.354,
+            "elapsed_us": 19667.229,
             "result_hash": "0xe12558b3"
           },
           {
             "run": 13,
             "seed": 13,
-            "cycles": 940851,
+            "cycles": 943326,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19601.062,
+            "elapsed_us": 19652.625,
             "result_hash": "0x66298cc8"
           },
           {
             "run": 14,
             "seed": 14,
-            "cycles": 940613,
+            "cycles": 943679,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19596.104,
+            "elapsed_us": 19659.979,
             "result_hash": "0x6cd63b2f"
           },
           {
             "run": 15,
             "seed": 15,
-            "cycles": 941092,
+            "cycles": 943706,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19606.083,
+            "elapsed_us": 19660.542,
             "result_hash": "0x3dc2dc08"
           },
           {
             "run": 16,
             "seed": 16,
-            "cycles": 943151,
+            "cycles": 945468,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19648.979,
+            "elapsed_us": 19697.25,
             "result_hash": "0xbe6c73c9"
           },
           {
             "run": 17,
             "seed": 17,
-            "cycles": 942318,
+            "cycles": 945392,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19631.625,
+            "elapsed_us": 19695.667,
             "result_hash": "0x0d309bfd"
           },
           {
             "run": 18,
             "seed": 18,
-            "cycles": 942044,
+            "cycles": 945347,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19625.917,
+            "elapsed_us": 19694.729,
             "result_hash": "0x7b102f06"
           },
           {
             "run": 19,
             "seed": 19,
-            "cycles": 941488,
+            "cycles": 944639,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19614.333,
+            "elapsed_us": 19679.979,
             "result_hash": "0x1fa0a693"
           },
           {
             "run": 20,
             "seed": 20,
-            "cycles": 946330,
+            "cycles": 949035,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19715.208,
+            "elapsed_us": 19771.562,
             "result_hash": "0x5e69d666"
           },
           {
             "run": 21,
             "seed": 21,
-            "cycles": 939637,
+            "cycles": 942344,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19575.771,
+            "elapsed_us": 19632.167,
             "result_hash": "0xd482af62"
           },
           {
             "run": 22,
             "seed": 22,
-            "cycles": 939310,
+            "cycles": 942082,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19568.958,
+            "elapsed_us": 19626.708,
             "result_hash": "0x008f888d"
           },
           {
             "run": 23,
             "seed": 23,
-            "cycles": 939102,
+            "cycles": 942182,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19564.625,
+            "elapsed_us": 19628.792,
             "result_hash": "0x8fd369b5"
           },
           {
             "run": 24,
             "seed": 24,
-            "cycles": 940519,
+            "cycles": 943754,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19594.146,
+            "elapsed_us": 19661.542,
             "result_hash": "0xf0ef4a1c"
           },
           {
             "run": 25,
             "seed": 25,
-            "cycles": 946398,
+            "cycles": 949319,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19716.625,
+            "elapsed_us": 19777.479,
             "result_hash": "0x3100bfbd"
           },
           {
             "run": 26,
             "seed": 26,
-            "cycles": 942062,
+            "cycles": 944762,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19626.292,
+            "elapsed_us": 19682.542,
             "result_hash": "0xae175087"
           },
           {
             "run": 27,
             "seed": 27,
-            "cycles": 942351,
+            "cycles": 945211,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19632.312,
+            "elapsed_us": 19691.896,
             "result_hash": "0xd97892d2"
           },
           {
             "run": 28,
             "seed": 28,
-            "cycles": 938845,
+            "cycles": 942140,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19559.271,
+            "elapsed_us": 19627.917,
             "result_hash": "0x37dc5ab3"
           },
           {
             "run": 29,
             "seed": 29,
-            "cycles": 944163,
+            "cycles": 946938,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19670.062,
+            "elapsed_us": 19727.875,
             "result_hash": "0xbc91f1d7"
           },
           {
             "run": 30,
             "seed": 30,
-            "cycles": 940605,
+            "cycles": 943530,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19595.938,
+            "elapsed_us": 19656.875,
             "result_hash": "0x9b0b1d65"
           }
         ]
@@ -506,88 +507,88 @@
       "timing_fixed": {
         "pc_summary": {
           "n_runs": 10,
-          "mean_us": 96.112,
-          "stdev_us": 17.213,
-          "min_us": 84.875,
-          "max_us": 135.375
+          "mean_us": 98.642,
+          "stdev_us": 15.586,
+          "min_us": 81.25,
+          "max_us": 121.041
         },
         "stm32_summary": {
           "n_runs": 10,
-          "mean_us": 19614.01,
-          "stdev_us": 6.101,
-          "min_us": 19604.854,
-          "max_us": 19623.5
+          "mean_us": 19673.427,
+          "stdev_us": 5.684,
+          "min_us": 19662.75,
+          "max_us": 19680.0
         },
-        "stm32_cycles_mean": 941472.5,
+        "stm32_cycles_mean": 944324.5,
         "pc_runs": [
           {
             "run": 1,
             "seed": 42,
-            "elapsed_ns": 135375,
-            "elapsed_us": 135.375,
+            "elapsed_ns": 118792,
+            "elapsed_us": 118.792,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 2,
             "seed": 42,
-            "elapsed_ns": 118083,
-            "elapsed_us": 118.083,
+            "elapsed_ns": 98209,
+            "elapsed_us": 98.209,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 3,
             "seed": 42,
-            "elapsed_ns": 99333,
-            "elapsed_us": 99.333,
+            "elapsed_ns": 121041,
+            "elapsed_us": 121.041,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 4,
             "seed": 42,
-            "elapsed_ns": 92041,
-            "elapsed_us": 92.041,
+            "elapsed_ns": 118833,
+            "elapsed_us": 118.833,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 5,
             "seed": 42,
-            "elapsed_ns": 88250,
-            "elapsed_us": 88.25,
+            "elapsed_ns": 100750,
+            "elapsed_us": 100.75,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 6,
             "seed": 42,
-            "elapsed_ns": 86500,
-            "elapsed_us": 86.5,
+            "elapsed_ns": 89333,
+            "elapsed_us": 89.333,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 7,
             "seed": 42,
-            "elapsed_ns": 85917,
-            "elapsed_us": 85.917,
+            "elapsed_ns": 86583,
+            "elapsed_us": 86.583,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 8,
             "seed": 42,
-            "elapsed_ns": 85708,
-            "elapsed_us": 85.708,
+            "elapsed_ns": 86958,
+            "elapsed_us": 86.958,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 9,
             "seed": 42,
-            "elapsed_ns": 85041,
-            "elapsed_us": 85.041,
+            "elapsed_ns": 84667,
+            "elapsed_us": 84.667,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 10,
             "seed": 42,
-            "elapsed_ns": 84875,
-            "elapsed_us": 84.875,
+            "elapsed_ns": 81250,
+            "elapsed_us": 81.25,
             "result_hash": "0xfd958a43"
           }
         ],
@@ -595,81 +596,81 @@
           {
             "run": 1,
             "seed": 42,
-            "cycles": 941259,
+            "cycles": 944484,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19609.562,
+            "elapsed_us": 19676.75,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 2,
             "seed": 42,
-            "cycles": 941396,
+            "cycles": 943812,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19612.417,
+            "elapsed_us": 19662.75,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 3,
             "seed": 42,
-            "cycles": 941633,
+            "cycles": 944259,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19617.354,
+            "elapsed_us": 19672.062,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 4,
             "seed": 42,
-            "cycles": 941033,
+            "cycles": 944476,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19604.854,
+            "elapsed_us": 19676.583,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 5,
             "seed": 42,
-            "cycles": 941335,
+            "cycles": 944254,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19611.146,
+            "elapsed_us": 19671.958,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 6,
             "seed": 42,
-            "cycles": 941107,
+            "cycles": 944559,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19606.396,
+            "elapsed_us": 19678.312,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 7,
             "seed": 42,
-            "cycles": 941631,
+            "cycles": 944253,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19617.312,
+            "elapsed_us": 19671.938,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 8,
             "seed": 42,
-            "cycles": 941626,
+            "cycles": 943954,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19617.208,
+            "elapsed_us": 19665.708,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 9,
             "seed": 42,
-            "cycles": 941928,
+            "cycles": 944554,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19623.5,
+            "elapsed_us": 19678.208,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 10,
             "seed": 42,
-            "cycles": 941777,
+            "cycles": 944640,
             "sysclk_hz": 48000000,
-            "elapsed_us": 19620.354,
+            "elapsed_us": 19680.0,
             "result_hash": "0xfd958a43"
           }
         ]
@@ -686,15 +687,15 @@
           "heap_obj_text": 280
         },
         "stm32": {
-          "app_text": 7372,
+          "app_text": 7252,
           "app_data": 12,
-          "app_bss": 7864,
+          "app_bss": 7728,
           "sections": {
             "isr_vector": 192,
-            "text": 7084,
-            "rodata": 88,
+            "text": 6960,
+            "rodata": 92,
             "data": 12,
-            "bss": 6328,
+            "bss": 6192,
             "user_heap_stack": 1536
           },
           "heap_obj_text": 208,
@@ -706,228 +707,228 @@
       "timing_multi": {
         "pc_summary": {
           "n_runs": 30,
-          "mean_us": 45.019,
-          "stdev_us": 3.453,
-          "min_us": 43.375,
-          "max_us": 58.5
+          "mean_us": 38.264,
+          "stdev_us": 2.212,
+          "min_us": 36.375,
+          "max_us": 43.833
         },
         "stm32_summary": {
           "n_runs": 30,
-          "mean_us": 8568.776,
-          "stdev_us": 17.846,
-          "min_us": 8528.104,
-          "max_us": 8608.938
+          "mean_us": 8526.219,
+          "stdev_us": 18.56,
+          "min_us": 8489.042,
+          "max_us": 8573.521
         },
-        "stm32_cycles_mean": 411301.23,
+        "stm32_cycles_mean": 409258.5,
         "pc_runs": [
           {
             "run": 1,
             "seed": 1,
-            "elapsed_ns": 58500,
-            "elapsed_us": 58.5,
+            "elapsed_ns": 38625,
+            "elapsed_us": 38.625,
             "result_hash": "0x6131b8bf"
           },
           {
             "run": 2,
             "seed": 2,
-            "elapsed_ns": 56750,
-            "elapsed_us": 56.75,
+            "elapsed_ns": 38000,
+            "elapsed_us": 38.0,
             "result_hash": "0xd7d5d1b8"
           },
           {
             "run": 3,
             "seed": 3,
-            "elapsed_ns": 44542,
-            "elapsed_us": 44.542,
+            "elapsed_ns": 37791,
+            "elapsed_us": 37.791,
             "result_hash": "0xd738f9ac"
           },
           {
             "run": 4,
             "seed": 4,
-            "elapsed_ns": 44583,
-            "elapsed_us": 44.583,
+            "elapsed_ns": 37625,
+            "elapsed_us": 37.625,
             "result_hash": "0x1293a90b"
           },
           {
             "run": 5,
             "seed": 5,
-            "elapsed_ns": 43875,
-            "elapsed_us": 43.875,
+            "elapsed_ns": 37625,
+            "elapsed_us": 37.625,
             "result_hash": "0xe44f8f00"
           },
           {
             "run": 6,
             "seed": 6,
-            "elapsed_ns": 44250,
-            "elapsed_us": 44.25,
+            "elapsed_ns": 37875,
+            "elapsed_us": 37.875,
             "result_hash": "0x5f3d9824"
           },
           {
             "run": 7,
             "seed": 7,
-            "elapsed_ns": 44417,
-            "elapsed_us": 44.417,
+            "elapsed_ns": 38000,
+            "elapsed_us": 38.0,
             "result_hash": "0x9af59991"
           },
           {
             "run": 8,
             "seed": 8,
-            "elapsed_ns": 44042,
-            "elapsed_us": 44.042,
+            "elapsed_ns": 37625,
+            "elapsed_us": 37.625,
             "result_hash": "0x374e5d2a"
           },
           {
             "run": 9,
             "seed": 9,
-            "elapsed_ns": 44167,
-            "elapsed_us": 44.167,
+            "elapsed_ns": 37458,
+            "elapsed_us": 37.458,
             "result_hash": "0x2879434c"
           },
           {
             "run": 10,
             "seed": 10,
-            "elapsed_ns": 44416,
-            "elapsed_us": 44.416,
+            "elapsed_ns": 37625,
+            "elapsed_us": 37.625,
             "result_hash": "0x4d512131"
           },
           {
             "run": 11,
             "seed": 11,
-            "elapsed_ns": 43958,
-            "elapsed_us": 43.958,
+            "elapsed_ns": 37750,
+            "elapsed_us": 37.75,
             "result_hash": "0x3d207645"
           },
           {
             "run": 12,
             "seed": 12,
-            "elapsed_ns": 44000,
-            "elapsed_us": 44.0,
+            "elapsed_ns": 37292,
+            "elapsed_us": 37.292,
             "result_hash": "0xe12558b3"
           },
           {
             "run": 13,
             "seed": 13,
-            "elapsed_ns": 44458,
-            "elapsed_us": 44.458,
+            "elapsed_ns": 37583,
+            "elapsed_us": 37.583,
             "result_hash": "0x66298cc8"
           },
           {
             "run": 14,
             "seed": 14,
-            "elapsed_ns": 43542,
-            "elapsed_us": 43.542,
+            "elapsed_ns": 36375,
+            "elapsed_us": 36.375,
             "result_hash": "0x6cd63b2f"
           },
           {
             "run": 15,
             "seed": 15,
-            "elapsed_ns": 44375,
-            "elapsed_us": 44.375,
+            "elapsed_ns": 36750,
+            "elapsed_us": 36.75,
             "result_hash": "0x3dc2dc08"
           },
           {
             "run": 16,
             "seed": 16,
-            "elapsed_ns": 43708,
-            "elapsed_us": 43.708,
+            "elapsed_ns": 37000,
+            "elapsed_us": 37.0,
             "result_hash": "0xbe6c73c9"
           },
           {
             "run": 17,
             "seed": 17,
-            "elapsed_ns": 43917,
-            "elapsed_us": 43.917,
+            "elapsed_ns": 36500,
+            "elapsed_us": 36.5,
             "result_hash": "0x0d309bfd"
           },
           {
             "run": 18,
             "seed": 18,
-            "elapsed_ns": 44000,
-            "elapsed_us": 44.0,
+            "elapsed_ns": 36959,
+            "elapsed_us": 36.959,
             "result_hash": "0x7b102f06"
           },
           {
             "run": 19,
             "seed": 19,
-            "elapsed_ns": 44625,
-            "elapsed_us": 44.625,
+            "elapsed_ns": 37250,
+            "elapsed_us": 37.25,
             "result_hash": "0x1fa0a693"
           },
           {
             "run": 20,
             "seed": 20,
-            "elapsed_ns": 43958,
-            "elapsed_us": 43.958,
+            "elapsed_ns": 37125,
+            "elapsed_us": 37.125,
             "result_hash": "0x5e69d666"
           },
           {
             "run": 21,
             "seed": 21,
-            "elapsed_ns": 43375,
-            "elapsed_us": 43.375,
+            "elapsed_ns": 36417,
+            "elapsed_us": 36.417,
             "result_hash": "0xd482af62"
           },
           {
             "run": 22,
             "seed": 22,
-            "elapsed_ns": 44375,
-            "elapsed_us": 44.375,
+            "elapsed_ns": 37000,
+            "elapsed_us": 37.0,
             "result_hash": "0x008f888d"
           },
           {
             "run": 23,
             "seed": 23,
-            "elapsed_ns": 44583,
-            "elapsed_us": 44.583,
+            "elapsed_ns": 36791,
+            "elapsed_us": 36.791,
             "result_hash": "0x8fd369b5"
           },
           {
             "run": 24,
             "seed": 24,
-            "elapsed_ns": 43416,
-            "elapsed_us": 43.416,
+            "elapsed_ns": 37042,
+            "elapsed_us": 37.042,
             "result_hash": "0xf0ef4a1c"
           },
           {
             "run": 25,
             "seed": 25,
-            "elapsed_ns": 44500,
-            "elapsed_us": 44.5,
+            "elapsed_ns": 37458,
+            "elapsed_us": 37.458,
             "result_hash": "0x3100bfbd"
           },
           {
             "run": 26,
             "seed": 26,
-            "elapsed_ns": 43500,
-            "elapsed_us": 43.5,
+            "elapsed_ns": 40541,
+            "elapsed_us": 40.541,
             "result_hash": "0xae175087"
           },
           {
             "run": 27,
             "seed": 27,
-            "elapsed_ns": 43958,
-            "elapsed_us": 43.958,
+            "elapsed_ns": 43542,
+            "elapsed_us": 43.542,
             "result_hash": "0xd97892d2"
           },
           {
             "run": 28,
             "seed": 28,
-            "elapsed_ns": 44375,
-            "elapsed_us": 44.375,
+            "elapsed_ns": 43833,
+            "elapsed_us": 43.833,
             "result_hash": "0x37dc5ab3"
           },
           {
             "run": 29,
             "seed": 29,
-            "elapsed_ns": 44417,
-            "elapsed_us": 44.417,
+            "elapsed_ns": 43167,
+            "elapsed_us": 43.167,
             "result_hash": "0xbc91f1d7"
           },
           {
             "run": 30,
             "seed": 30,
-            "elapsed_ns": 44000,
-            "elapsed_us": 44.0,
+            "elapsed_ns": 43292,
+            "elapsed_us": 43.292,
             "result_hash": "0x9b0b1d65"
           }
         ],
@@ -935,241 +936,241 @@
           {
             "run": 1,
             "seed": 1,
-            "cycles": 410180,
+            "cycles": 408238,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8545.417,
+            "elapsed_us": 8504.958,
             "result_hash": "0x6131b8bf"
           },
           {
             "run": 2,
             "seed": 2,
-            "cycles": 410682,
+            "cycles": 408743,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8555.875,
+            "elapsed_us": 8515.479,
             "result_hash": "0xd7d5d1b8"
           },
           {
             "run": 3,
             "seed": 3,
-            "cycles": 412474,
+            "cycles": 410785,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8593.208,
+            "elapsed_us": 8558.021,
             "result_hash": "0xd738f9ac"
           },
           {
             "run": 4,
             "seed": 4,
-            "cycles": 412152,
+            "cycles": 410153,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8586.5,
+            "elapsed_us": 8544.854,
             "result_hash": "0x1293a90b"
           },
           {
             "run": 5,
             "seed": 5,
-            "cycles": 409349,
+            "cycles": 407474,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8528.104,
+            "elapsed_us": 8489.042,
             "result_hash": "0xe44f8f00"
           },
           {
             "run": 6,
             "seed": 6,
-            "cycles": 411122,
+            "cycles": 409486,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8565.042,
+            "elapsed_us": 8530.958,
             "result_hash": "0x5f3d9824"
           },
           {
             "run": 7,
             "seed": 7,
-            "cycles": 410973,
+            "cycles": 408672,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8561.938,
+            "elapsed_us": 8514.0,
             "result_hash": "0x9af59991"
           },
           {
             "run": 8,
             "seed": 8,
-            "cycles": 411439,
+            "cycles": 409797,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8571.646,
+            "elapsed_us": 8537.438,
             "result_hash": "0x374e5d2a"
           },
           {
             "run": 9,
             "seed": 9,
-            "cycles": 412149,
+            "cycles": 410085,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8586.438,
+            "elapsed_us": 8543.438,
             "result_hash": "0x2879434c"
           },
           {
             "run": 10,
             "seed": 10,
-            "cycles": 411571,
+            "cycles": 409691,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8574.396,
+            "elapsed_us": 8535.229,
             "result_hash": "0x4d512131"
           },
           {
             "run": 11,
             "seed": 11,
-            "cycles": 411541,
+            "cycles": 409362,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8573.771,
+            "elapsed_us": 8528.375,
             "result_hash": "0x3d207645"
           },
           {
             "run": 12,
             "seed": 12,
-            "cycles": 411396,
+            "cycles": 409344,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8570.75,
+            "elapsed_us": 8528.0,
             "result_hash": "0xe12558b3"
           },
           {
             "run": 13,
             "seed": 13,
-            "cycles": 411068,
+            "cycles": 408952,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8563.917,
+            "elapsed_us": 8519.833,
             "result_hash": "0x66298cc8"
           },
           {
             "run": 14,
             "seed": 14,
-            "cycles": 411025,
+            "cycles": 408962,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8563.021,
+            "elapsed_us": 8520.042,
             "result_hash": "0x6cd63b2f"
           },
           {
             "run": 15,
             "seed": 15,
-            "cycles": 410629,
+            "cycles": 408628,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8554.771,
+            "elapsed_us": 8513.083,
             "result_hash": "0x3dc2dc08"
           },
           {
             "run": 16,
             "seed": 16,
-            "cycles": 411873,
+            "cycles": 409628,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8580.688,
+            "elapsed_us": 8533.917,
             "result_hash": "0xbe6c73c9"
           },
           {
             "run": 17,
             "seed": 17,
-            "cycles": 411632,
+            "cycles": 409688,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8575.667,
+            "elapsed_us": 8535.167,
             "result_hash": "0x0d309bfd"
           },
           {
             "run": 18,
             "seed": 18,
-            "cycles": 411420,
+            "cycles": 409417,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8571.25,
+            "elapsed_us": 8529.521,
             "result_hash": "0x7b102f06"
           },
           {
             "run": 19,
             "seed": 19,
-            "cycles": 410956,
+            "cycles": 408955,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8561.583,
+            "elapsed_us": 8519.896,
             "result_hash": "0x1fa0a693"
           },
           {
             "run": 20,
             "seed": 20,
-            "cycles": 413229,
+            "cycles": 411529,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8608.938,
+            "elapsed_us": 8573.521,
             "result_hash": "0x5e69d666"
           },
           {
             "run": 21,
             "seed": 21,
-            "cycles": 410708,
+            "cycles": 408457,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8556.417,
+            "elapsed_us": 8509.521,
             "result_hash": "0xd482af62"
           },
           {
             "run": 22,
             "seed": 22,
-            "cycles": 410051,
+            "cycles": 408171,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8542.729,
+            "elapsed_us": 8503.562,
             "result_hash": "0x008f888d"
           },
           {
             "run": 23,
             "seed": 23,
-            "cycles": 410310,
+            "cycles": 408124,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8548.125,
+            "elapsed_us": 8502.583,
             "result_hash": "0x8fd369b5"
           },
           {
             "run": 24,
             "seed": 24,
-            "cycles": 411348,
+            "cycles": 409168,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8569.75,
+            "elapsed_us": 8524.333,
             "result_hash": "0xf0ef4a1c"
           },
           {
             "run": 25,
             "seed": 25,
-            "cycles": 413153,
+            "cycles": 410864,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8607.354,
+            "elapsed_us": 8559.667,
             "result_hash": "0x3100bfbd"
           },
           {
             "run": 26,
             "seed": 26,
-            "cycles": 411203,
+            "cycles": 409071,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8566.729,
+            "elapsed_us": 8522.312,
             "result_hash": "0xae175087"
           },
           {
             "run": 27,
             "seed": 27,
-            "cycles": 411588,
+            "cycles": 409644,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8574.75,
+            "elapsed_us": 8534.25,
             "result_hash": "0xd97892d2"
           },
           {
             "run": 28,
             "seed": 28,
-            "cycles": 410436,
+            "cycles": 408010,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8550.75,
+            "elapsed_us": 8500.208,
             "result_hash": "0x37dc5ab3"
           },
           {
             "run": 29,
             "seed": 29,
-            "cycles": 412121,
+            "cycles": 409642,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8585.854,
+            "elapsed_us": 8534.208,
             "result_hash": "0xbc91f1d7"
           },
           {
             "run": 30,
             "seed": 30,
-            "cycles": 411259,
+            "cycles": 409015,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8567.896,
+            "elapsed_us": 8521.146,
             "result_hash": "0x9b0b1d65"
           }
         ]
@@ -1177,88 +1178,88 @@
       "timing_fixed": {
         "pc_summary": {
           "n_runs": 10,
-          "mean_us": 24.296,
-          "stdev_us": 3.91,
-          "min_us": 21.75,
-          "max_us": 33.5
+          "mean_us": 24.659,
+          "stdev_us": 3.577,
+          "min_us": 22.0,
+          "max_us": 33.084
         },
         "stm32_summary": {
           "n_runs": 10,
-          "mean_us": 8564.859,
-          "stdev_us": 2.935,
-          "min_us": 8559.75,
-          "max_us": 8569.792
+          "mean_us": 8524.573,
+          "stdev_us": 3.08,
+          "min_us": 8520.5,
+          "max_us": 8531.833
         },
-        "stm32_cycles_mean": 411113.2,
+        "stm32_cycles_mean": 409179.5,
         "pc_runs": [
           {
             "run": 1,
             "seed": 42,
-            "elapsed_ns": 33500,
-            "elapsed_us": 33.5,
+            "elapsed_ns": 33084,
+            "elapsed_us": 33.084,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 2,
             "seed": 42,
-            "elapsed_ns": 28709,
-            "elapsed_us": 28.709,
+            "elapsed_ns": 28666,
+            "elapsed_us": 28.666,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 3,
             "seed": 42,
-            "elapsed_ns": 25125,
-            "elapsed_us": 25.125,
+            "elapsed_ns": 25209,
+            "elapsed_us": 25.209,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 4,
             "seed": 42,
-            "elapsed_ns": 23667,
-            "elapsed_us": 23.667,
+            "elapsed_ns": 24208,
+            "elapsed_us": 24.208,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 5,
             "seed": 42,
-            "elapsed_ns": 22541,
-            "elapsed_us": 22.541,
+            "elapsed_ns": 23417,
+            "elapsed_us": 23.417,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 6,
             "seed": 42,
-            "elapsed_ns": 22167,
-            "elapsed_us": 22.167,
+            "elapsed_ns": 22875,
+            "elapsed_us": 22.875,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 7,
             "seed": 42,
-            "elapsed_ns": 21916,
-            "elapsed_us": 21.916,
+            "elapsed_ns": 22667,
+            "elapsed_us": 22.667,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 8,
             "seed": 42,
-            "elapsed_ns": 21792,
-            "elapsed_us": 21.792,
+            "elapsed_ns": 22375,
+            "elapsed_us": 22.375,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 9,
             "seed": 42,
-            "elapsed_ns": 21792,
-            "elapsed_us": 21.792,
+            "elapsed_ns": 22084,
+            "elapsed_us": 22.084,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 10,
             "seed": 42,
-            "elapsed_ns": 21750,
-            "elapsed_us": 21.75,
+            "elapsed_ns": 22000,
+            "elapsed_us": 22.0,
             "result_hash": "0xfd958a43"
           }
         ],
@@ -1266,81 +1267,81 @@
           {
             "run": 1,
             "seed": 42,
-            "cycles": 411228,
+            "cycles": 409528,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8567.25,
+            "elapsed_us": 8531.833,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 2,
             "seed": 42,
-            "cycles": 411110,
+            "cycles": 409167,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8564.792,
+            "elapsed_us": 8524.312,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 3,
             "seed": 42,
-            "cycles": 411350,
+            "cycles": 409103,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8569.792,
+            "elapsed_us": 8522.979,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 4,
             "seed": 42,
-            "cycles": 411048,
+            "cycles": 409231,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8563.5,
+            "elapsed_us": 8525.646,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 5,
             "seed": 42,
-            "cycles": 411104,
+            "cycles": 409041,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8564.667,
+            "elapsed_us": 8521.688,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 6,
             "seed": 42,
-            "cycles": 411044,
+            "cycles": 408984,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8563.417,
+            "elapsed_us": 8520.5,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 7,
             "seed": 42,
-            "cycles": 411046,
+            "cycles": 409224,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8563.458,
+            "elapsed_us": 8525.5,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 8,
             "seed": 42,
-            "cycles": 411289,
+            "cycles": 409172,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8568.521,
+            "elapsed_us": 8524.417,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 9,
             "seed": 42,
-            "cycles": 410868,
+            "cycles": 409232,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8559.75,
+            "elapsed_us": 8525.667,
             "result_hash": "0xfd958a43"
           },
           {
             "run": 10,
             "seed": 42,
-            "cycles": 411045,
+            "cycles": 409113,
             "sysclk_hz": 48000000,
-            "elapsed_us": 8563.438,
+            "elapsed_us": 8523.188,
             "result_hash": "0xfd958a43"
           }
         ]

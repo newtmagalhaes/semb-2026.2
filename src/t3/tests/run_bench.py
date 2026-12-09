@@ -204,14 +204,21 @@ def main() -> None:
     parser.add_argument("--multi-runs", type=int, default=30, help="Numero de entradas distintas (seeds 1..K)")
     parser.add_argument("--fixed-runs", type=int, default=10, help="Numero de repeticoes da seed fixa (42)")
     parser.add_argument("--opts", default="-O0,-O2", help="Niveis de otimizacao separados por virgula")
+    parser.add_argument("--output-prefix", default="baseline_t3", help="Prefixo dos arquivos em results/")
+    parser.add_argument("--label", default="Baseline (Binary Heap)", help="Rotulo do conjunto medido")
     args = parser.parse_args()
     opts_list = [o.strip() for o in args.opts.split(",") if o.strip()]
+
+    make_flags: list[str] = []
+    if not (T3_DIR / "Makefile").exists() and (T3_DIR / "Makefile.cli").exists():
+        make_flags = ["-f", "Makefile.cli"]
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     port = detect_serial_port()
     print(f"Porta serial STM32: {port}", flush=True)
 
     all_results: dict = {
+        "label": args.label,
         "n_elements": args.n,
         "multi_runs": args.multi_runs,
         "fixed_runs": args.fixed_runs,
@@ -220,14 +227,14 @@ def main() -> None:
     }
 
     for opt in opts_list:
-        print(f"\n=== Medindo nivel de otimizacao {opt} ===", flush=True)
+        print(f"\n=== Medindo nivel de otimizacao {opt} ({args.label}) ===", flush=True)
         run_cmd(["make", "-C", str(BENCH_PC_DIR), "clean"], T3_DIR)
         run_cmd(["make", "-C", str(BENCH_PC_DIR), f"OPT={opt}"], T3_DIR)
         pc_mem = parse_macos_size(BENCH_PC_DIR / "build" / "bench_pc", BENCH_PC_DIR / "build" / "heap.o")
 
-        run_cmd(["make", "clean"], T3_DIR)
-        run_cmd(["make", f"OPT={opt}"], T3_DIR)
-        run_cmd(["make", "flash"], T3_DIR)
+        run_cmd(["make", *make_flags, "clean"], T3_DIR)
+        run_cmd(["make", *make_flags, f"OPT={opt}"], T3_DIR)
+        run_cmd(["make", *make_flags, "flash"], T3_DIR)
         stm32_mem = parse_arm_size(T3_DIR / "build" / "t3.elf", T3_DIR / "build" / "Src" / "heap.o")
 
         pc_multi = run_pc_bench(args.n, args.multi_runs, "multi")
@@ -276,11 +283,11 @@ def main() -> None:
             flush=True,
         )
 
-    json_path = RESULTS_DIR / "baseline_t3.json"
+    json_path = RESULTS_DIR / f"{args.output_prefix}.json"
     json_path.write_text(json.dumps(all_results, indent=2), encoding="utf-8")
 
     md_lines = [
-        f"# Baseline T3 — Atividade 1a (N = {args.n} `int16_t`)\n",
+        f"# {args.label} — Atividade T3 (N = {args.n} `int16_t`)\n",
         f"- **Entradas distintas (`multi`):** {args.multi_runs} seeds (`1..{args.multi_runs}`)\n",
         f"- **Entradas repetidas (`fixed`):** {args.fixed_runs} execuções com `seed = 42`\n",
         "- **Validação:** 100% dos hashes FNV-1a conferidos entre PC e STM32.\n",
@@ -311,7 +318,7 @@ def main() -> None:
             ]
         )
 
-    md_path = RESULTS_DIR / "baseline_t3.md"
+    md_path = RESULTS_DIR / f"{args.output_prefix}.md"
     md_path.write_text("".join(md_lines), encoding="utf-8")
     print(f"\nSalvo em {json_path} e {md_path}", flush=True)
 

@@ -54,7 +54,10 @@ static Heap heap;
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
 static void MX_USART2_UART_Init(void);
-/* USER CODE BEGIN PFP */
+static void pack_u16_le(uint8_t *dst, uint16_t value);
+static void pack_u32_le(uint8_t *dst, uint32_t value);
+static void pack_u64_le(uint8_t *dst, uint64_t value);
+static uint32_t run_energy_burn(uint16_t iterations);
 
 /* USER CODE END PFP */
 
@@ -79,6 +82,33 @@ static void pack_u64_le(uint8_t *dst, uint64_t value)
   for (uint8_t i = 0u; i < 8u; ++i) {
     dst[i] = (uint8_t)((value >> (8u * i)) & 0xFFu);
   }
+}
+
+static uint32_t run_energy_burn(uint16_t iterations)
+{
+  volatile int16_t sink = 0;
+  heap_inicializar(&heap);
+  LD2_GPIO_Port->BSRR = LD2_Pin;
+  uint32_t t0 = HAL_GetTick();
+
+  for (uint16_t it = 0u; it < iterations; ++it) {
+    uint32_t state = (uint32_t)it + 1u;
+    for (uint16_t i = 0u; i < 1000u; ++i) {
+      state = state * 1664525u + 1013904223u;
+      (void)heap_inserir(&heap, (int16_t)(state >> 16u));
+    }
+    for (uint16_t i = 0u; i < 1000u; ++i) {
+      int16_t maior = 0;
+      (void)heap_remover_maximo(&heap, &maior);
+      sink = maior;
+    }
+  }
+
+  (void)sink;
+  uint32_t elapsed_ms = HAL_GetTick() - t0;
+  LD2_GPIO_Port->BSRR = ((uint32_t)LD2_Pin << 16u);
+  heap_inicializar(&heap);
+  return elapsed_ms;
 }
 
 /* USER CODE END 0 */
@@ -132,6 +162,10 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+    if (HAL_GPIO_ReadPin(B1_GPIO_Port, B1_Pin) == GPIO_PIN_RESET) {
+      (void)run_energy_burn(500u);
+    }
+
     r_status = receive_packet(&huart2, &cmd, &size, rx_buf);
     if (r_status != RECEIVE_OK) {
       if (r_status == RECEIVE_FAIL_END) {
@@ -230,6 +264,20 @@ int main(void)
         pack_u32_le(&tx_buf[9], op_count);
         pack_u32_le(&tx_buf[13], sysclk_hz);
         send_packet(&huart2, cmd, 17u, tx_buf);
+        break;
+      }
+
+      case CMD_ENERGY_BURN: {
+        if (size != 2u) {
+          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
+          send_packet(&huart2, cmd, 1u, tx_buf);
+          break;
+        }
+        uint16_t iterations = (uint16_t)rx_buf[0] | ((uint16_t)rx_buf[1] << 8u);
+        uint32_t elapsed_ms = run_energy_burn(iterations);
+        tx_buf[0] = (uint8_t)STATUS_OK;
+        pack_u32_le(&tx_buf[1], elapsed_ms);
+        send_packet(&huart2, cmd, 5u, tx_buf);
         break;
       }
 
