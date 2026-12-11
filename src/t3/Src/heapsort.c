@@ -1,5 +1,5 @@
-#include "heapsort.h"
 #include "heap.h"
+#include "heapsort.h"
 
 /* Reserva estatica: nao ocupa a pilha e dispensa malloc. */
 static Heap area_de_trabalho;
@@ -13,23 +13,23 @@ static Heap area_de_trabalho;
  * Utiliza uma Heap estática para inserir os elementos e depois removê-los de
  * forma ordenada para o array
  */
-bool heapsort_ordenar(int16_t dados[], size_t quantidade)
-{
+bool heapsort_ordenar(int8_t dados[], size_t quantidade) {
     if (quantidade > HEAP_CAPACIDADE ||
         (quantidade != 0 && dados == NULL)) {
         return false;
     }
 
-    heap_inicializar(&area_de_trabalho);
+    area_de_trabalho.tamanho = 0;
+    size_t i;
+	int8_t maior;
 
-    for (size_t i = 0; i < quantidade; ++i) {
+    for (i = 0; i < quantidade; ++i) {
         if (!heap_inserir(&area_de_trabalho, dados[i])) {
             return false; /* impossivel com o limite ja verificado */
         }
     }
 
-    for (size_t i = quantidade; i > 0; --i) {
-        int16_t maior;
+    for (i = quantidade; i > 0; --i) {
         if (!heap_remover_maximo(&area_de_trabalho, &maior)) {
             return false; /* impossivel apos quantidade insercoes */
         }

@@ -21,9 +21,9 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include "bench_timer.h"
 #include "heap.h"
-#include "serial_conn.h"
+#include "heapsort.h"
+#include "standard.h"
 
 /* USER CODE END Includes */
 
@@ -43,44 +43,28 @@
 /* USER CODE END PM */
 
 /* Private variables ---------------------------------------------------------*/
-UART_HandleTypeDef huart2;
 
 /* USER CODE BEGIN PV */
-static Heap heap;
+static int8_t heap_data[HEAP_CAPACIDADE];
 
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
 void SystemClock_Config(void);
 static void MX_GPIO_Init(void);
-static void MX_USART2_UART_Init(void);
 /* USER CODE BEGIN PFP */
 
 /* USER CODE END PFP */
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-static void pack_u16_le(uint8_t *dst, uint16_t value)
+void inicializa_heap_data(int8_t data[], size_t quantidade)
 {
-  dst[0] = (uint8_t)(value & 0xFFu);
-  dst[1] = (uint8_t)((value >> 8u) & 0xFFu);
-}
-
-static void pack_u32_le(uint8_t *dst, uint32_t value)
-{
-  dst[0] = (uint8_t)(value & 0xFFu);
-  dst[1] = (uint8_t)((value >> 8u) & 0xFFu);
-  dst[2] = (uint8_t)((value >> 16u) & 0xFFu);
-  dst[3] = (uint8_t)((value >> 24u) & 0xFFu);
-}
-
-static void pack_u64_le(uint8_t *dst, uint64_t value)
-{
-  for (uint8_t i = 0u; i < 8u; ++i) {
-    dst[i] = (uint8_t)((value >> (8u * i)) & 0xFFu);
+  int8_t v = 0;
+  for (size_t i = 0; i < quantidade; ++i) {
+    data[i] = v++;
   }
 }
-
 /* USER CODE END 0 */
 
 /**
@@ -112,16 +96,9 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
-  MX_USART2_UART_Init();
   /* USER CODE BEGIN 2 */
-  heap_inicializar(&heap);
-  bench_timer_init();
-
-  uint8_t rx_buf[MAX_PACKET_SIZE];
-  uint8_t tx_buf[MAX_PACKET_SIZE];
-  SerialCommand cmd;
-  size_t size = 0u;
-  ReceiveStatus r_status;
+//  inicializar_leonardo();
+  inicializa_heap_data(heap_data, HEAP_CAPACIDADE);
 
   /* USER CODE END 2 */
 
@@ -132,112 +109,10 @@ int main(void)
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    r_status = receive_packet(&huart2, &cmd, &size, rx_buf);
-    if (r_status != RECEIVE_OK) {
-      if (r_status == RECEIVE_FAIL_END) {
-        tx_buf[0] = (uint8_t)ERR_CHECKSUM;
-        send_packet(&huart2, cmd, 1u, tx_buf);
-      }
-      continue;
-    }
+	  heapsort_ordenar(heap_data, HEAP_CAPACIDADE);
+//  heapsort(heap_data, HEAP_CAPACIDADE);
 
-    switch (cmd) {
-      case CMD_PUSH: {
-        if (size != 2u) {
-          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        int16_t valor = (int16_t)((uint16_t)rx_buf[0] | ((uint16_t)rx_buf[1] << 8u));
-        bench_timer_start();
-        bool ok = heap_inserir(&heap, valor);
-        bench_timer_stop_and_accumulate();
-        tx_buf[0] = ok ? (uint8_t)STATUS_OK : (uint8_t)ERR_OVERFLOW;
-        send_packet(&huart2, cmd, 1u, tx_buf);
-        break;
-      }
-
-      case CMD_POP: {
-        if (size != 0u) {
-          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        int16_t maior = 0;
-        bench_timer_start();
-        bool ok = heap_remover_maximo(&heap, &maior);
-        bench_timer_stop_and_accumulate();
-        if (!ok) {
-          tx_buf[0] = (uint8_t)ERR_UNDERFLOW;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        tx_buf[0] = (uint8_t)STATUS_OK;
-        pack_u16_le(&tx_buf[1], (uint16_t)maior);
-        send_packet(&huart2, cmd, 3u, tx_buf);
-        break;
-      }
-
-      case CMD_GET_SIZE: {
-        if (size != 0u) {
-          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        tx_buf[0] = (uint8_t)STATUS_OK;
-        pack_u16_le(&tx_buf[1], (uint16_t)heap.tamanho);
-        send_packet(&huart2, cmd, 3u, tx_buf);
-        break;
-      }
-
-      case CMD_GET_MAX_SIZE: {
-        if (size != 0u) {
-          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        tx_buf[0] = (uint8_t)STATUS_OK;
-        pack_u16_le(&tx_buf[1], (uint16_t)HEAP_CAPACIDADE);
-        send_packet(&huart2, cmd, 3u, tx_buf);
-        break;
-      }
-
-      case CMD_CLEAR: {
-        if (size != 0u) {
-          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        heap_inicializar(&heap);
-        bench_timer_reset_stats();
-        tx_buf[0] = (uint8_t)STATUS_OK;
-        send_packet(&huart2, cmd, 1u, tx_buf);
-        break;
-      }
-
-      case CMD_GET_STATS: {
-        if (size != 0u) {
-          tx_buf[0] = (uint8_t)ERR_INVALID_SIZE;
-          send_packet(&huart2, cmd, 1u, tx_buf);
-          break;
-        }
-        uint64_t total_cycles = 0u;
-        uint32_t op_count = 0u;
-        uint32_t sysclk_hz = 0u;
-        bench_timer_get_stats(&total_cycles, &op_count, &sysclk_hz);
-        tx_buf[0] = (uint8_t)STATUS_OK;
-        pack_u64_le(&tx_buf[1], total_cycles);
-        pack_u32_le(&tx_buf[9], op_count);
-        pack_u32_le(&tx_buf[13], sysclk_hz);
-        send_packet(&huart2, cmd, 17u, tx_buf);
-        break;
-      }
-
-      default:
-        tx_buf[0] = (uint8_t)ERR_INVALID_CMD;
-        send_packet(&huart2, cmd, 1u, tx_buf);
-        break;
-    }
+//  HAL_GPIO_TogglePin(LD2_GPIO_Port,LD2_Pin);
   }
   /* USER CODE END 3 */
 }
@@ -281,41 +156,6 @@ void SystemClock_Config(void)
 }
 
 /**
-  * @brief USART2 Initialization Function
-  * @param None
-  * @retval None
-  */
-static void MX_USART2_UART_Init(void)
-{
-
-  /* USER CODE BEGIN USART2_Init 0 */
-
-  /* USER CODE END USART2_Init 0 */
-
-  /* USER CODE BEGIN USART2_Init 1 */
-
-  /* USER CODE END USART2_Init 1 */
-  huart2.Instance = USART2;
-  huart2.Init.BaudRate = 38400;
-  huart2.Init.WordLength = UART_WORDLENGTH_8B;
-  huart2.Init.StopBits = UART_STOPBITS_1;
-  huart2.Init.Parity = UART_PARITY_NONE;
-  huart2.Init.Mode = UART_MODE_TX_RX;
-  huart2.Init.HwFlowCtl = UART_HWCONTROL_NONE;
-  huart2.Init.OverSampling = UART_OVERSAMPLING_16;
-  huart2.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
-  huart2.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
-  if (HAL_UART_Init(&huart2) != HAL_OK)
-  {
-    Error_Handler();
-  }
-  /* USER CODE BEGIN USART2_Init 2 */
-
-  /* USER CODE END USART2_Init 2 */
-
-}
-
-/**
   * @brief GPIO Initialization Function
   * @param None
   * @retval None
@@ -340,6 +180,14 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(B1_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pins : USART_TX_Pin USART_RX_Pin */
+  GPIO_InitStruct.Pin = USART_TX_Pin|USART_RX_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  GPIO_InitStruct.Alternate = GPIO_AF1_USART2;
+  HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
 
   /*Configure GPIO pin : LD2_Pin */
   GPIO_InitStruct.Pin = LD2_Pin;
